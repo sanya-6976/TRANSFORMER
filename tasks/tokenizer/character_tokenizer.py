@@ -1,123 +1,117 @@
 
-class CharacterTokenizer:
+import json
+from pathlib import Path
 
-    def __init__(self, text):
+from tasks.tokenizer.base_tokenizer import BaseTokenizer
 
-        self.text = text
 
-        # Reserve IDs for special tokens
-        self.special_tokens = [
-            "<PAD>",
-            "<UNK>",
-            "<BOS>",
-            "<EOS>"
-        ]
+class CharacterTokenizer(BaseTokenizer):
 
-        self.build_vocab()
+    def __init__(self):
+        self.token_to_id = {}
+        self.id_to_token = {}
 
-    # Build vocabulary
-    def build_vocab(self):
+    @property
+    def vocab_size(self):
+        return len(self.token_to_id)
 
-        # Create special token mappings
-        self.special_to_id = {
+    def train(self, text):
+        self.validate_text(text)
+
+        # Collect every unique character
+        characters = sorted(set(text))
+
+        # Add special tokens first
+        vocabulary = self.SPECIAL_TOKENS + characters
+
+        # Create token-to-ID mapping
+        self.token_to_id = {
             token: index
-            for index, token in enumerate(self.special_tokens)
+            for index, token in enumerate(vocabulary)
         }
 
-        characters = sorted(set(self.text))
-
-        self.char_to_id = {
-            char: index
-            for index, char in enumerate(characters)
-        }
-
+        # Create ID-to-token mapping
         self.id_to_token = {
             index: token
-            for index, token in enumerate(self.special_tokens + list(characters))
+            for token, index in self.token_to_id.items()
         }
-        self.id_to_token.update({
-            index: char
-            for char, index in self.char_to_id.items()
-        })
 
-        # Store special token IDs
-        self.pad_id = self.special_to_id["<PAD>"]
-        self.unk_id = self.special_to_id["<UNK>"]
-        self.bos_id = self.special_to_id["<BOS>"]
-        self.eos_id = self.special_to_id["<EOS>"]
+        return self
 
-        self.vocab_size = len(self.id_to_token)
+    def encode(self, text):
+        if not isinstance(text, str):
+            raise TypeError("Input text must be a string")
 
-    # Convert text into token IDs
-    def encode(self, text , add_bos = False , add_eos = False):
+        # Convert each character into its token ID
+        unknown_id = self.token_to_id.get(self.UNK_TOKEN)
 
-        encoded = [
-            self.char_to_id.get(char, self.unk_id)
-            for char in text
+        if unknown_id is None:
+            raise RuntimeError("Tokenizer must be trained first")
+
+        return [
+            self.token_to_id.get(character, unknown_id)
+            for character in text
         ]
 
-        if add_bos:
-            encoded.insert(0 , self.bos_id)
+    def decode(self, token_ids, skip_special_tokens=True):
+        self.validate_token_ids(token_ids)
 
-        if add_eos:
-            encoded.append(self.eos_id)
+        if not self.id_to_token:
+            raise RuntimeError("Tokenizer must be trained or loaded first")
 
-        
-
-        return encoded
-
-    # Convert token IDs back into text
-    def decode(self, token_ids , skip_special_tokens = True):
-
-        decoded = []
+        special_tokens = set(self.SPECIAL_TOKENS)
+        decoded_characters = []
 
         for token_id in token_ids:
 
-            token = self.id_to_token[int(token_id)]
+            if token_id not in self.id_to_token:
+                raise ValueError(f"Unknown token ID: {token_id}")
 
-            if token in ["<PAD>", "<BOS>", "<EOS>"]:
+            token = self.id_to_token[token_id]
 
-                if not skip_special_tokens:
-                    decoded.append(token)
+            if skip_special_tokens and token in special_tokens:
+                continue
 
-            elif token == "<UNK>":
+            decoded_characters.append(token)
 
-                decoded.append("�")
+        return "".join(decoded_characters)
 
-            else:
-                decoded.append(token)
+    def save(self, path):
+        if not self.token_to_id:
+            raise RuntimeError("Train the tokenizer before saving")
 
-        return "".join(decoded)
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
 
+        tokenizer_data = {
+            "token_to_id": self.token_to_id
+        }
 
-
-    def truncate(self, token_ids, max_length):
-
-        return token_ids[:max_length]
-
-
-    def pad_sequences(self, sequences, max_length=None):
-
-        # Find longest sequence if length is not supplied
-        if max_length is None:
-            max_length = max(len(seq) for seq in sequences)
-
-        padded_sequences = []
-
-        for sequence in sequences:
-
-            # Truncate sequences that are too long
-            sequence = sequence[:max_length]
-
-            # Calculate required padding
-            padding_length = max_length - len(sequence)
-
-            # Add PAD tokens
-            padded_sequence = (
-                sequence +
-                [self.pad_id] * padding_length
+        with path.open("w", encoding="utf-8") as file:
+            json.dump(
+                tokenizer_data,
+                file,
+                ensure_ascii=False,
+                indent=4
             )
 
-            padded_sequences.append(padded_sequence)
+    @classmethod
+    def load(cls, path):
+        path = Path(path)
 
-        return padded_sequences
+        with path.open("r", encoding="utf-8") as file:
+            tokenizer_data = json.load(file)
+
+        tokenizer = cls()
+
+        tokenizer.token_to_id = {
+            token: int(token_id)
+            for token, token_id in tokenizer_data["token_to_id"].items()
+        }
+
+        tokenizer.id_to_token = {
+            token_id: token
+            for token, token_id in tokenizer.token_to_id.items()
+        }
+
+        return tokenizer
