@@ -1,9 +1,10 @@
-
+import copy
 import tempfile
 from pathlib import Path
 
 import torch
 from torch import nn
+
 
 from tasks.training.checkpoint import (
     load_checkpoint,
@@ -94,6 +95,89 @@ def test_checkpoint_save_and_load():
         assert restored["config"] == config
 
     print("Checkpoint save/load passed!")
+
+def test_optimizer_state_restoration():
+    print("\n2. Testing optimizer state restoration...")
+
+    torch.manual_seed(42)
+
+    model = nn.Linear(4, 3)
+
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=0.001
+    )
+
+    # Perform one optimizer update.
+    sample_input = torch.randn(2, 4)
+    loss = model(sample_input).sum()
+
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+
+    # Capture the optimizer state before saving.
+    expected_optimizer_state = copy.deepcopy(
+    optimizer.state_dict()
+)
+
+    with tempfile.TemporaryDirectory() as temp_dir:
+        checkpoint_path = (
+            Path(temp_dir) / "optimizer_test.pt"
+        )
+
+        save_checkpoint(
+            model=model,
+            optimizer=optimizer,
+            step=1,
+            history=[],
+            path=checkpoint_path,
+            config={}
+        )
+
+        # Deliberately change the optimizer state.
+        for state in optimizer.state.values():
+            for key, value in state.items():
+                if isinstance(value, torch.Tensor):
+                    value.zero_()
+
+        # Restore the checkpoint.
+        load_checkpoint(
+            path=checkpoint_path,
+            model=model,
+            optimizer=optimizer,
+            device="cpu"
+        )
+
+        # Compare restored state with original state.
+        restored_optimizer_state = optimizer.state_dict()
+
+        for expected_group, restored_group in zip(
+            expected_optimizer_state["param_groups"],
+            restored_optimizer_state["param_groups"]
+        ):
+            assert expected_group["lr"] == restored_group["lr"]
+            assert expected_group["weight_decay"] == restored_group["weight_decay"]
+
+        for parameter_id, expected_state in (
+            expected_optimizer_state["state"].items()
+        ):
+            restored_state = (
+                restored_optimizer_state["state"][parameter_id]
+            )
+
+            for key, expected_value in expected_state.items():
+                restored_value = restored_state[key]
+
+                if isinstance(expected_value, torch.Tensor):
+                    assert torch.equal(
+                        expected_value,
+                        restored_value
+                    )
+                else:
+                    assert expected_value == restored_value
+
+    print("Optimizer state restoration passed!")
 
 
 def test_loss_graph():

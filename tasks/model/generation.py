@@ -1,4 +1,3 @@
-
 import torch
 
 
@@ -300,9 +299,8 @@ def sample_next_token(
 
     vocab_size = logits.shape[-1]
 
-    if top_k is not None:
-        if not 1 <= top_k <= vocab_size:
-            raise ValueError("Invalid top_k")
+    if top_k is not None and not 1 <= top_k <= vocab_size:
+        raise ValueError("Invalid top_k")
 
     if not torch.isfinite(logits).all():
         raise ValueError("logits must contain only finite values")
@@ -428,9 +426,8 @@ def generate(
     if strategy != "greedy" and temperature <= 0:
         raise ValueError("Temperature must be greater than zero")
 
-    if strategy in {"top_p", "combined"}:
-        if not 0 < top_p <= 1:
-            raise ValueError("top_p must be between 0 and 1")
+    if strategy in {"top_p", "combined"} and not 0 < top_p <= 1:
+        raise ValueError("top_p must be between 0 and 1")
 
     # Step 2: Preserve the original prompt
     input_ids = input_ids.clone()

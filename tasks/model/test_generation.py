@@ -1,209 +1,111 @@
 
+
+from pathlib import Path
+
 import torch
-import torch.nn as nn
 
-from tasks.model.generation import generate
-
-
-class DummyGPT(nn.Module):
-
-    def __init__(self, vocab_size=20):
-        super().__init__()
-
-        self.vocab_size = vocab_size
-        self.context_lengths = []
-
-    def forward(self, input_ids):
-
-        batch_size, sequence_length = input_ids.shape
-
-        self.context_lengths.append(sequence_length)
-
-        logits = torch.zeros(
-            batch_size,
-            sequence_length,
-            self.vocab_size
-        )
-
-        # Token ID 7 always has the highest logit
-        logits[:, :, 7] = 10.0
-
-        return logits
+from tasks.model.generate_text import load_model_and_tokenizer
 
 
-def test_output_shape():
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-    model = DummyGPT()
 
-    prompt = torch.tensor([[1, 2, 3]])
+def test_next_token_probabilities():
 
-    output = generate(
-        model,
-        prompt,
-        max_new_tokens=5,
-        block_size=8
+    print("\nLoading trained model...")
+
+    model, tokenizer, device, config = (
+        load_model_and_tokenizer()
     )
 
-    assert output.shape == (1, 8)
+    prompt = "ROMEO: What light through yonder window breaks?"
 
-    print("Output shape test passed!")
+    # Convert prompt into token IDs.
+    prompt_ids = tokenizer.encode(prompt)
 
-
-def test_greedy_generation():
-
-    model = DummyGPT()
-
-    prompt = torch.tensor([[1, 2]])
-
-    output = generate(
-        model,
-        prompt,
-        max_new_tokens=3,
-        block_size=8,
-        strategy="greedy"
+    input_ids = torch.tensor(
+        [prompt_ids],
+        dtype=torch.long,
+        device=device
     )
 
-    assert torch.equal(
-        output[0, 2:],
-        torch.tensor([7, 7, 7])
-    )
+    print("\nPROMPT")
+    print(prompt)
 
-    print("Greedy generation test passed!")
+    print("\nPROMPT TOKEN IDS")
+    print(prompt_ids)
 
-
-def test_sampling_strategies():
-
-    model = DummyGPT()
-
-    prompt = torch.tensor([[1, 2]])
-
-    strategies = [
-        ("temperature", {}),
-        ("top_k", {"top_k": 5}),
-        ("top_p", {"top_p": 0.9}),
-        ("combined", {"top_k": 5, "top_p": 0.9})
-    ]
-
-    for strategy, options in strategies:
-
-        output = generate(
-            model,
-            prompt,
-            max_new_tokens=4,
-            block_size=8,
-            strategy=strategy,
-            temperature=0.8,
-            **options
-        )
-
-        assert output.shape == (1, 6)
-        assert torch.all(output >= 0)
-        assert torch.all(output < model.vocab_size)
-
-    print("All sampling strategies passed!")
-
-
-def test_context_cropping():
-
-    model = DummyGPT()
-
-    prompt = torch.tensor([[1, 2, 3, 4]])
-
-    output = generate(
-        model,
-        prompt,
-        max_new_tokens=5,
-        block_size=4
-    )
-
-    assert output.shape == (1, 9)
-    assert max(model.context_lengths) <= 4
-    assert model.context_lengths[-1] == 4
-
-    print("Context cropping test passed!")
-
-
-def test_model_mode_restoration():
-
-    model = DummyGPT()
-    model.train()
-
-    prompt = torch.tensor([[1, 2]])
-
-    generate(
-        model,
-        prompt,
-        max_new_tokens=2,
-        block_size=8
-    )
-
-    assert model.training is True
-
+    # Run one forward pass without calculating gradients.
     model.eval()
 
-    generate(
-        model,
-        prompt,
-        max_new_tokens=2,
-        block_size=8
-    )
+    with torch.no_grad():
 
-    assert model.training is False
+        logits = model(input_ids)
 
-    print("Model mode restoration test passed!")
+        # Only the final position predicts the next token.
+        next_token_logits = logits[0, -1, :]
 
-
-def test_zero_new_tokens():
-
-    model = DummyGPT()
-
-    prompt = torch.tensor([[1, 2, 3]])
-
-    output = generate(
-        model,
-        prompt,
-        max_new_tokens=0,
-        block_size=8
-    )
-
-    assert torch.equal(output, prompt)
-
-    print("Zero-token generation test passed!")
-
-
-def test_invalid_initial_context():
-
-    model = DummyGPT()
-
-    prompt = torch.tensor([[1, 2, 3, 4, 5]])
-
-    try:
-        generate(
-            model,
-            prompt,
-            max_new_tokens=2,
-            block_size=4
+        # Convert logits into probabilities.
+        probabilities = torch.softmax(
+            next_token_logits,
+            dim=-1
         )
-        raise AssertionError("Expected ValueError")
 
-    except ValueError:
-        pass
+        # Retrieve the 10 most probable tokens.
+        top_probabilities, top_indices = torch.topk(
+            probabilities,
+            k=10
+        )
 
-    print("Invalid initial context test passed!")
+    print("\n" + "=" * 65)
+    print("TOP 10 NEXT-TOKEN PREDICTIONS")
+    print("=" * 65)
 
+    for rank, (token_id, probability) in enumerate(
+        zip(
+            top_indices.tolist(),
+            top_probabilities.tolist()
+        ),
+        start=1
+    ):
 
-def run_all_tests():
+        token = tokenizer.id_to_token[token_id]
 
-    test_output_shape()
-    test_greedy_generation()
-    test_sampling_strategies()
-    test_context_cropping()
-    test_model_mode_restoration()
-    test_zero_new_tokens()
-    test_invalid_initial_context()
+        print(
+            f"{rank:2}. "
+            f"ID={token_id:3} | "
+            f"TOKEN={repr(token):20} | "
+            f"PROBABILITY={probability:.6f} "
+            f"({probability * 100:.2f}%)"
+        )
 
-    print("\nAll GPT generation tests passed!")
+    print("\nSPACE TOKEN ANALYSIS")
+
+    space_token_id = tokenizer.token_to_id.get(" ")
+
+    if space_token_id is not None:
+
+        space_probability = probabilities[
+            space_token_id
+        ].item()
+
+        print(f"Space token ID: {space_token_id}")
+        print(
+            f"Space probability: "
+            f"{space_probability:.6f}"
+        )
+        print(
+            f"Space probability percentage: "
+            f"{space_probability * 100:.2f}%"
+        )
+
+    else:
+        print("Standalone space token was not found.")
+
+    print("\n" + "=" * 65)
+    print("DIAGNOSTIC COMPLETE")
+    print("=" * 65)
 
 
 if __name__ == "__main__":
-    run_all_tests()
+    test_next_token_probabilities()

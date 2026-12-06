@@ -1,10 +1,12 @@
 
+
 import torch
 
 from tasks.data.batch_loader import get_batch
 from tasks.model.language_model_loss import LanguageModelLoss
 from tasks.training.checkpoint import save_checkpoint
 from tasks.training.plot_loss import plot_loss
+
 
 # ==================================================
 # 1. ESTIMATE TRAINING / VALIDATION LOSS
@@ -41,7 +43,6 @@ def estimate_loss(
 
         for _ in range(eval_iters):
 
-            # Sample a batch.
             x, y = get_batch(
                 data=data,
                 batch_size=batch_size,
@@ -49,15 +50,12 @@ def estimate_loss(
                 device=device
             )
 
-            # Forward pass.
             logits = model(x)
 
-            # Calculate loss.
             loss = loss_function(logits, y)
 
             losses.append(loss.item())
 
-        # Average loss across evaluation batches.
         results[split] = sum(losses) / len(losses)
 
     # Restore the previous model mode.
@@ -84,11 +82,27 @@ def train_model(
     max_grad_norm=1.0,
     latest_checkpoint_path="checkpoints/latest_checkpoint.pt",
     best_checkpoint_path="checkpoints/best_checkpoint.pt",
-    loss_plot_path="outputs/training_loss.png"
+    loss_plot_path="outputs/training_loss.png",
+    extra_config=None,
+    start_step=0,
+    initial_history=None,
+    best_val_loss=None
 ):
+
+    # --------------------------------------------------
+    # STEP 1: VALIDATE TRAINING CONFIGURATION
+    # --------------------------------------------------
 
     if max_steps <= 0:
         raise ValueError("max_steps must be positive")
+
+    if start_step < 0:
+        raise ValueError("start_step cannot be negative")
+
+    if max_steps <= start_step:
+        raise ValueError(
+            "max_steps must be greater than start_step"
+        )
 
     if eval_interval <= 0 or eval_iters <= 0:
         raise ValueError(
@@ -105,30 +119,61 @@ def train_model(
             "max_grad_norm must be positive"
         )
 
+    # --------------------------------------------------
+    # STEP 2: RESTORE TRAINING HISTORY
+    # --------------------------------------------------
+
+    if initial_history is None:
+        history = []
+    else:
+        history = list(initial_history)
+
+    # Reconstruct the best validation loss when it
+    # has not been explicitly provided.
+    if best_val_loss is None:
+
+        best_val_loss = min(
+            (
+                record["val_loss"]
+                for record in history
+            ),
+            default=float("inf")
+        )
+
     model.train()
 
     loss_function = LanguageModelLoss()
 
-    history = []
+    # --------------------------------------------------
+    # STEP 3: STORE TRAINING CONFIGURATION
+    # --------------------------------------------------
 
-    # Track the lowest validation loss.
-    best_val_loss = float("inf")
-
-    # Store training configuration.
     config = {
         "batch_size": batch_size,
         "block_size": block_size,
         "max_steps": max_steps,
         "eval_interval": eval_interval,
         "eval_iters": eval_iters,
-        "max_grad_norm": max_grad_norm
+        "max_grad_norm": max_grad_norm,
+        "start_step": start_step
     }
 
-    # ==================================================
-    # 3. REPEAT TRAINING STEPS
-    # ==================================================
+    if extra_config is not None:
+        config.update(extra_config)
 
-    for step in range(max_steps):
+    # --------------------------------------------------
+    # STEP 4: TRAIN FROM THE REQUESTED GLOBAL STEP
+    # --------------------------------------------------
+
+    print(
+        f"\nTraining starts at step {start_step}"
+    )
+
+    print(
+        f"Training ends at step {max_steps - 1}"
+    )
+
+    for step in range(start_step, max_steps):
 
         # 1. Get a random training batch.
         x, y = get_batch(
@@ -159,9 +204,9 @@ def train_model(
         # 7. Update model parameters.
         optimizer.step()
 
-        # ==================================================
-        # 4. VALIDATION AND CHECKPOINT SAVING
-        # ==================================================
+        # --------------------------------------------------
+        # STEP 5: EVALUATION AND CHECKPOINT SAVING
+        # --------------------------------------------------
 
         if step % eval_interval == 0 or step == max_steps - 1:
 
@@ -232,6 +277,10 @@ def train_model(
                 history=history,
                 save_path=loss_plot_path
             )
+
+    # --------------------------------------------------
+    # STEP 6: REPORT RESULTS
+    # --------------------------------------------------
 
     print("\nTraining completed!")
 
