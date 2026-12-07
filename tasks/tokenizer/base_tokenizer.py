@@ -66,7 +66,7 @@ class BaseTokenizer(ABC):
             raise TypeError("token_ids must be a list or tuple")
 
         for token_id in token_ids:
-            if not isinstance(token_id, int):
+            if not isinstance(token_id, int) or isinstance(token_id, bool):
                 raise TypeError("Every token ID must be an integer")
 
         return True

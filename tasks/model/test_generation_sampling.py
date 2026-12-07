@@ -1,7 +1,53 @@
 
+import pytest
 import torch
+from torch import nn
 
-from tasks.model.generation import sample_next_token
+from tasks.model.generation import (
+    generate,
+    sample_next_token,
+    sample_top_k,
+)
+
+
+class RecordingModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.anchor = nn.Parameter(torch.tensor(0.0))
+        self.context_lengths = []
+        self.grad_enabled = []
+
+    def forward(self, token_ids):
+        self.context_lengths.append(token_ids.shape[1])
+        self.grad_enabled.append(torch.is_grad_enabled())
+
+        logits = torch.zeros(
+            token_ids.shape[0],
+            token_ids.shape[1],
+            4,
+            device=token_ids.device,
+        )
+        logits[..., 1] = self.anchor
+        return logits
+
+
+def test_generate_truncates_context_and_restores_model_mode():
+    model = RecordingModel()
+    model.train()
+    prompt = torch.tensor([[0, 1]], dtype=torch.long)
+
+    generated = generate(
+        model=model,
+        input_ids=prompt,
+        max_new_tokens=4,
+        block_size=3,
+    )
+
+    assert model.context_lengths == [2, 3, 3, 3]
+    assert model.grad_enabled == [False, False, False, False]
+    assert model.training is True
+    assert generated.shape == (1, 6)
+    assert torch.equal(prompt, torch.tensor([[0, 1]]))
 
 
 def test_output_shape_and_dtype():
@@ -138,6 +184,34 @@ def test_non_finite_logits():
         pass
 
     print("Non-finite logits test passed!")
+
+
+@pytest.mark.parametrize("temperature", [float("nan"), float("inf")])
+def test_non_finite_temperature_is_rejected(temperature):
+    with pytest.raises(ValueError, match="Temperature must be finite"):
+        sample_next_token(torch.randn(1, 4), temperature=temperature)
+
+
+def test_non_integer_top_k_is_rejected():
+    with pytest.raises(ValueError, match="top_k must be an integer"):
+        sample_next_token(torch.randn(1, 4), top_k=1.5)
+
+
+def test_standalone_top_k_keeps_exactly_k_candidates(monkeypatch):
+    captured_probabilities = []
+
+    def capture_multinomial(probabilities, num_samples):
+        captured_probabilities.append(probabilities)
+        return torch.argmax(probabilities, dim=-1, keepdim=True)
+
+    monkeypatch.setattr(torch, "multinomial", capture_multinomial)
+
+    sample_top_k(
+        torch.tensor([[3.0, 2.0, 2.0, 1.0]]),
+        k=2,
+    )
+
+    assert torch.count_nonzero(captured_probabilities[0]).item() == 2
 
 
 def run_all_tests():

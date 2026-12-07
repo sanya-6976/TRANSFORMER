@@ -1,8 +1,8 @@
-import torch
-import torch.nn as nn
+from torch import nn
 
-from tasks.model.multi_head_casual_attention import MultiHeadCausalAttention
 from tasks.model.feed_forward import FeedForward
+from tasks.model.multi_head_casual_attention import MultiHeadCausalAttention
+
 
 class TransformerBlock(nn.Module):
     def __init__(self , embedding_dim ,num_heads ,expansion_factor=4,dropout= 0.0):
@@ -29,7 +29,10 @@ class TransformerBlock(nn.Module):
     def forward(self , x):
         normalized = self.layer_norm1(x) 
 
-        attention_output , _ = self.attention(normalized)
+        attention_output, _ = self.attention(
+            normalized,
+            need_weights=False,
+        )
 
         x = x + attention_output
 

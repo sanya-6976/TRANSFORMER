@@ -1,0 +1,112 @@
+{
+  "original_checkpoint_step": 1850,
+  "original_checkpoint": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\checkpoints\\shakespeare_continuation\\best_checkpoint.pt",
+  "multiseed_validation": {
+    "constant": {
+      "scores": [
+        3.3850828640938384,
+        3.3884539828819977,
+        3.3898391442696494
+      ],
+      "mean_cross_entropy": 3.3877919970818287,
+      "mean_perplexity": 29.60058105011102,
+      "cross_entropy_range": 0.0047562801758109785,
+      "population_stddev": 0.0019973681312204137
+    },
+    "cosine": {
+      "scores": [
+        3.390238883215265,
+        3.397100434329404,
+        3.3951701724376897
+      ],
+      "mean_cross_entropy": 3.3941698299941194,
+      "mean_perplexity": 29.790036788353255,
+      "cross_entropy_range": 0.006861551114138997,
+      "population_stddev": 0.0028891445880850184
+    }
+  },
+  "selected_schedule": "constant",
+  "candidate_selection": "1,500-update constant has lower mean validation cross-entropy across seeds 42, 43, and 44.",
+  "release_decision": "experimental_candidate",
+  "release_rationale": "Improvements are reproducible across three seeds, but the independent test split and human generation-quality review are not available. The candidate must remain experimental.",
+  "checkpoint_integrity": [
+    {
+      "candidate": "constant-seed42",
+      "checkpoint": "latest_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase13\\candidate_runs\\continuation-1500-constant-seed42\\latest_checkpoint.pt"
+    },
+    {
+      "candidate": "constant-seed42",
+      "checkpoint": "best_checkpoint.pt",
+      "step": 3000,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase13\\candidate_runs\\continuation-1500-constant-seed42\\best_checkpoint.pt"
+    },
+    {
+      "candidate": "constant-seed43",
+      "checkpoint": "latest_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-constant-seed43\\latest_checkpoint.pt"
+    },
+    {
+      "candidate": "constant-seed43",
+      "checkpoint": "best_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-constant-seed43\\best_checkpoint.pt"
+    },
+    {
+      "candidate": "constant-seed44",
+      "checkpoint": "latest_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-constant-seed44\\latest_checkpoint.pt"
+    },
+    {
+      "candidate": "constant-seed44",
+      "checkpoint": "best_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-constant-seed44\\best_checkpoint.pt"
+    },
+    {
+      "candidate": "cosine-seed42",
+      "checkpoint": "latest_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase13\\candidate_runs\\continuation-1500-cosine-seed42\\latest_checkpoint.pt"
+    },
+    {
+      "candidate": "cosine-seed42",
+      "checkpoint": "best_checkpoint.pt",
+      "step": 3000,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase13\\candidate_runs\\continuation-1500-cosine-seed42\\best_checkpoint.pt"
+    },
+    {
+      "candidate": "cosine-seed43",
+      "checkpoint": "latest_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-cosine-seed43\\latest_checkpoint.pt"
+    },
+    {
+      "candidate": "cosine-seed43",
+      "checkpoint": "best_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-cosine-seed43\\best_checkpoint.pt"
+    },
+    {
+      "candidate": "cosine-seed44",
+      "checkpoint": "latest_checkpoint.pt",
+      "step": 3350,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-cosine-seed44\\latest_checkpoint.pt"
+    },
+    {
+      "candidate": "cosine-seed44",
+      "checkpoint": "best_checkpoint.pt",
+      "step": 3000,
+      "strict_load_artifact": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase14\\multiseed\\continuation-1500-cosine-seed44\\best_checkpoint.pt"
+    }
+  ],
+  "limitations": [
+    "No independent held-out test split was used.",
+    "No human evaluation of generation coherence was performed.",
+    "The source baseline checkpoint has no saved RNG state.",
+    "CPU timings are diagnostic and hardware-dependent."
+  ]
+}

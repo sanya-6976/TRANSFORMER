@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.attention_softmax import AttentionSoftmax
 
-
 # Raw attention scores
 scores = torch.tensor([
     [2.0, 1.0, 0.0],

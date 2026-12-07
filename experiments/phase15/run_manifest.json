@@ -1,0 +1,8 @@
+{
+  "original_checkpoint": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\checkpoints\\shakespeare_continuation\\best_checkpoint.pt",
+  "candidate_checkpoint": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase13\\candidate_runs\\continuation-1500-constant-seed42\\latest_checkpoint.pt",
+  "candidate_checkpoint_sha256": "16914a1946c13904898b1185d7722902e5ab36b30eee8bf46f816d004edd71f8",
+  "original_checkpoint_sha256": "ff8c75dfeac30b7d5a8fb108ecdef81fe71c086c072d995024389c23e7d390f7",
+  "phase14_summary": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\outputs\\phase14\\phase14_summary.json",
+  "human_review": "AWAITING HUMAN REVIEW"
+}

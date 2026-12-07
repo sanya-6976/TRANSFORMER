@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.casual_mask import CausalMask
 
-
 # Example attention scores
 scores = torch.tensor([
     [2.0, 1.0, 3.0],

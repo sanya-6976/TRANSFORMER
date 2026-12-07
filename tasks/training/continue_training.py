@@ -1,14 +1,13 @@
-
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 import torch
 
 from tasks.data.prepare_bpe_data import prepare_bpe_data
 from tasks.model.gpt_model import GPTModel
 from tasks.training.checkpoint import load_checkpoint
+from tasks.training.reproducibility import seed_everything
 from tasks.training.trainer import train_model
-
 
 # ============================================================
 # 1. PROJECT PATHS
@@ -16,41 +15,36 @@ from tasks.training.trainer import train_model
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-TOKENIZER_PATH = (
-    PROJECT_ROOT / "data" / "tokenized" / "bpe_tokenizer.json"
-)
+TOKENIZER_PATH = PROJECT_ROOT / "data" / "tokenized" / "bpe_tokenizer.json"
 
-BASELINE_CHECKPOINT_DIR = (
-    PROJECT_ROOT / "checkpoints" / "shakespeare_1000_step"
-)
+BASELINE_CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints" / "shakespeare_1000_step"
 
-BASELINE_LATEST_CHECKPOINT = (
-    BASELINE_CHECKPOINT_DIR / "latest_checkpoint.pt"
-)
+BASELINE_LATEST_CHECKPOINT = BASELINE_CHECKPOINT_DIR / "latest_checkpoint.pt"
 
-BASELINE_BEST_CHECKPOINT = (
-    BASELINE_CHECKPOINT_DIR / "best_checkpoint.pt"
-)
+BASELINE_BEST_CHECKPOINT = BASELINE_CHECKPOINT_DIR / "best_checkpoint.pt"
 
 EXPERIMENT_NAME = "shakespeare_continuation"
 
-CHECKPOINT_DIR = (
-    PROJECT_ROOT / "checkpoints" / EXPERIMENT_NAME
-)
+CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints" / EXPERIMENT_NAME
 
-OUTPUT_DIR = (
-    PROJECT_ROOT / "outputs" / EXPERIMENT_NAME
-)
+OUTPUT_DIR = PROJECT_ROOT / "outputs" / EXPERIMENT_NAME
 
-LATEST_CHECKPOINT_PATH = (
-    CHECKPOINT_DIR / "latest_checkpoint.pt"
-)
+LATEST_CHECKPOINT_PATH = CHECKPOINT_DIR / "latest_checkpoint.pt"
 
-BEST_CHECKPOINT_PATH = (
-    CHECKPOINT_DIR / "best_checkpoint.pt"
-)
+BEST_CHECKPOINT_PATH = CHECKPOINT_DIR / "best_checkpoint.pt"
 
 LOSS_PLOT_PATH = OUTPUT_DIR / "training_loss.png"
+
+
+def _ensure_checkpoint_destinations_available():
+    for path in (
+        LATEST_CHECKPOINT_PATH,
+        BEST_CHECKPOINT_PATH,
+    ):
+        if path.exists():
+            raise FileExistsError(
+                f"Refusing to overwrite continuation checkpoint: {path}"
+            )
 
 
 # ============================================================
@@ -74,13 +68,21 @@ NUM_HEADS = 4
 NUM_LAYERS = 6
 EXPANSION_FACTOR = 4
 DROPOUT = 0.0
+SEED = 42
+DETERMINISTIC = True
 
 
 # ============================================================
 # 3. MAIN
 # ============================================================
 
+
 def main():
+    _ensure_checkpoint_destinations_available()
+    reproducibility = seed_everything(
+        seed=SEED,
+        deterministic=DETERMINISTIC,
+    )
 
     device = "cuda" if torch.cuda.is_available() else "cpu"
 
@@ -98,23 +100,19 @@ def main():
 
     if not BASELINE_LATEST_CHECKPOINT.exists():
         raise FileNotFoundError(
-            f"Baseline latest checkpoint not found: "
-            f"{BASELINE_LATEST_CHECKPOINT}"
+            f"Baseline latest checkpoint not found: {BASELINE_LATEST_CHECKPOINT}"
         )
 
     if not BASELINE_BEST_CHECKPOINT.exists():
         raise FileNotFoundError(
-            f"Baseline best checkpoint not found: "
-            f"{BASELINE_BEST_CHECKPOINT}"
+            f"Baseline best checkpoint not found: {BASELINE_BEST_CHECKPOINT}"
         )
 
     # --------------------------------------------------------
     # 3.2 Load tokenizer and dataset
     # --------------------------------------------------------
 
-    train_data, val_data, tokenizer = prepare_bpe_data(
-        tokenizer_path=TOKENIZER_PATH
-    )
+    train_data, val_data, tokenizer = prepare_bpe_data(tokenizer_path=TOKENIZER_PATH)
 
     vocab_size = tokenizer.vocab_size
 
@@ -134,25 +132,20 @@ def main():
         num_layers=NUM_LAYERS,
         expansion_factor=EXPANSION_FACTOR,
         dropout=DROPOUT,
-        tie_weights=True
+        tie_weights=True,
     ).to(device)
 
     # Create the same optimizer configuration.
-    optimizer = torch.optim.AdamW(
-        model.parameters(),
-        lr=LEARNING_RATE
-    )
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
 
     # --------------------------------------------------------
     # 3.4 Restore model and optimizer from step 999
     # --------------------------------------------------------
 
     restored = load_checkpoint(
-        path=BASELINE_LATEST_CHECKPOINT,
-        model=model,
-        optimizer=optimizer,
-        device=device
+        path=BASELINE_LATEST_CHECKPOINT, model=model, optimizer=optimizer, device=device
     )
+    print(f"Checkpoint RNG state restored: {restored['rng_state_restored']}")
 
     restored_step = restored["step"]
 
@@ -165,15 +158,22 @@ def main():
     previous_history = restored["history"]
 
     if not previous_history:
-        raise ValueError(
-            "The baseline checkpoint has no training history."
-        )
+        raise ValueError("The baseline checkpoint has no training history.")
 
     # --------------------------------------------------------
     # 3.5 Verify architecture compatibility
     # --------------------------------------------------------
 
     saved_config = restored.get("config") or {}
+
+    saved_deterministic = saved_config.get("deterministic")
+    if saved_deterministic is not None and saved_deterministic != DETERMINISTIC:
+        raise ValueError(
+            "Checkpoint deterministic setting does not match this run: "
+            f"saved={saved_deterministic}, current={DETERMINISTIC}"
+        )
+
+    original_seed = saved_config.get("seed", SEED)
 
     expected_config = {
         "vocab_size": vocab_size,
@@ -187,7 +187,6 @@ def main():
     }
 
     for key, expected_value in expected_config.items():
-
         saved_value = saved_config.get(key)
 
         if saved_value is not None and saved_value != expected_value:
@@ -200,10 +199,7 @@ def main():
     # 3.6 Recover the previous best validation loss
     # --------------------------------------------------------
 
-    previous_best_loss = min(
-        record["val_loss"]
-        for record in previous_history
-    )
+    previous_best_loss = min(record["val_loss"] for record in previous_history)
 
     print(f"Restored checkpoint step: {restored_step}")
     print(f"Next training step: {restored_step + 1}")
@@ -217,10 +213,7 @@ def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     # Preserve the original best model in the new experiment.
-    shutil.copy2(
-        BASELINE_BEST_CHECKPOINT,
-        BEST_CHECKPOINT_PATH
-    )
+    shutil.copy2(BASELINE_BEST_CHECKPOINT, BEST_CHECKPOINT_PATH)
 
     print(f"New checkpoint directory: {CHECKPOINT_DIR}")
     print(f"New output directory: {OUTPUT_DIR}")
@@ -237,7 +230,11 @@ def main():
         "max_steps": MAX_STEPS,
         "additional_updates": MAX_STEPS - START_STEP,
         "vocab_size": vocab_size,
-        "tokenizer_path": str(TOKENIZER_PATH),
+        "tokenizer_path": str(
+            TOKENIZER_PATH.relative_to(PROJECT_ROOT)
+            if TOKENIZER_PATH.is_relative_to(PROJECT_ROOT)
+            else TOKENIZER_PATH
+        ),
         "batch_size": BATCH_SIZE,
         "block_size": BLOCK_SIZE,
         "eval_interval": EVAL_INTERVAL,
@@ -251,6 +248,14 @@ def main():
         "dropout": DROPOUT,
         "tie_weights": True,
         "device": device,
+        "seed": original_seed,
+        "deterministic": DETERMINISTIC,
+        "reproducibility": {
+            **reproducibility,
+            "process_initial_seed": SEED,
+            "original_training_seed": original_seed,
+            "resume_rng_state_restored": restored["rng_state_restored"],
+        },
     }
 
     # --------------------------------------------------------

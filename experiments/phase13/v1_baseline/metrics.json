@@ -1,0 +1,166 @@
+{
+  "phase": "13.1",
+  "baseline_name": "v1_working_tree_artifact_baseline",
+  "release_identity": {
+    "formal_v1_0_git_tag": false,
+    "git_tags_present": [],
+    "branch": "main",
+    "head_commit": "c3c2a6fb017c2e7877196f586e2e12345fc0b696",
+    "working_tree_was_already_dirty": true,
+    "pre_phase13_tracked_diff_sha256": "d8e995043c014e5bc95ff66c9cd6fda9408eead9c34e49e2c45f733884f072a1",
+    "pre_phase13_python_source_tree": {
+      "directories": [
+        "tasks/data",
+        "tasks/model",
+        "tasks/tokenizer",
+        "tasks/training"
+      ],
+      "python_file_count": 101,
+      "sha256": "e8e93af2984de733d81f11bc01ca72c52f5b2c476f159e6fb1f4faa854b71006"
+    },
+    "note": "This fingerprints the existing working tree and artifacts; it is not a clean, tagged v1.0 release."
+  },
+  "environment": {
+    "os": "Windows",
+    "python": "3.15.2",
+    "numpy": "2.5.5",
+    "pytorch": "2.15.0+cpu",
+    "device": "cpu",
+    "cuda_available": false,
+    "cpu_threads": 10
+  },
+  "model": {
+    "checkpoint": "checkpoints/shakespeare_continuation/best_checkpoint.pt",
+    "checkpoint_step": 1850,
+    "config": {
+      "vocab_size": 569,
+      "block_size": 64,
+      "embedding_dim": 128,
+      "num_heads": 4,
+      "num_layers": 6,
+      "expansion_factor": 4,
+      "dropout": 0.0,
+      "tie_weights": true
+    },
+    "unique_parameter_count": 1271481,
+    "fp32_parameter_bytes": 5085924,
+    "checkpoint_file_bytes": 15357781,
+    "checkpoint_sha256": "FF8C75DFEAC30B7D5A8FB108ECDEF81FE71C086C072D995024389C23E7D390F7"
+  },
+  "tokenizer_and_data": {
+    "tokenizer": {
+      "path": "data/tokenized/bpe_tokenizer.json",
+      "vocabulary_size": 569,
+      "merge_count": 500,
+      "sha256": "189EA167A9A4B952C98C6A62F9F524A811C8FBD8FDE24E23A0D22408ED071787"
+    },
+    "raw_corpus": {
+      "path": "data/raw/tinyshakespeare.txt",
+      "bytes": 1115394,
+      "sha256": "86C4E6AA9DB7C042EC79F339DCB96D42B0075E16B8FC2E86BF0CA57E2DC565ED"
+    },
+    "train_split": {
+      "path": "data/processed/train.txt",
+      "bytes": 1039379,
+      "sha256": "4733E860C36F77983E1D3E4AE65A390D9A5C9D5BC006CD6DC0DB58067F8B88CE"
+    },
+    "validation_split": {
+      "path": "data/processed/validation.txt",
+      "bytes": 116015,
+      "sha256": "706890F58D0EBA1E9B67CCE09FB4A6189F2604ADCF4F64BC27A0A56B8F1D40B6"
+    }
+  },
+  "validation_loss": {
+    "full_validation_cross_entropy": 3.572289756152663,
+    "evaluated_next_token_targets": 65720,
+    "encoded_validation_tokens": 65721,
+    "method": "Token-weighted cross-entropy over every validation next-token target exactly once, using overlapping 64-token windows.",
+    "checkpoint_history_at_step_1850": {
+      "train_loss": 3.5108498334884644,
+      "validation_loss": 3.48632435798645,
+      "evaluation_iterations": 10,
+      "qualification": "Historical stochastic 10-batch checkpoint estimate; not directly interchangeable with the full-validation result."
+    }
+  },
+  "existing_generation_quality": {
+    "report": "outputs/shakespeare_continuation/generation_evaluation.json",
+    "report_sha256": "ECE91935D6B3B87A23339F8278344D4EBF6B3BB2D76E4FD41E1254C488D77B6D",
+    "checkpoint_step": 1850,
+    "runs": 30,
+    "prompts": 3,
+    "seeds": [
+      42,
+      123
+    ],
+    "new_tokens_per_run": 40,
+    "strategy_averages": {
+      "greedy": {
+        "unique_token_ratio": 0.1,
+        "repeated_trigram_ratio": 0.8157894736842106,
+        "newline_ratio": 0.026470588235294117
+      },
+      "temperature": {
+        "unique_token_ratio": 0.6083333333333333,
+        "repeated_trigram_ratio": 0.01315789473684209,
+        "newline_ratio": 0.03481097370083142
+      },
+      "top_k": {
+        "unique_token_ratio": 0.5041666666666668,
+        "repeated_trigram_ratio": 0.07017543859649122,
+        "newline_ratio": 0.04492718265271573
+      },
+      "top_p": {
+        "unique_token_ratio": 0.6333333333333334,
+        "repeated_trigram_ratio": 0.01315789473684209,
+        "newline_ratio": 0.04324179051324573
+      },
+      "combined": {
+        "unique_token_ratio": 0.39166666666666666,
+        "repeated_trigram_ratio": 0.16666666666666666,
+        "newline_ratio": 0.04211334224195366
+      }
+    },
+    "metric_note": "These surface metrics do not establish semantic quality."
+  },
+  "inference_speed": {
+    "method": "Existing generate() function, greedy strategy, 40 new tokens from the encoded prompt ROMEO:. Model load and tokenization excluded.",
+    "prompt_token_count": 4,
+    "new_tokens_per_trial": 40,
+    "warmup_trials": 3,
+    "timed_trials": 15,
+    "median_latency_seconds": 0.20512579998467118,
+    "p90_latency_seconds": 0.26319249998778105,
+    "median_tokens_per_second": 195.00228641638037,
+    "trial_latencies_seconds": [
+      0.224956,
+      0.373629,
+      0.213984,
+      0.197183,
+      0.209155,
+      0.263192,
+      0.254566,
+      0.181796,
+      0.163651,
+      0.155419,
+      0.210191,
+      0.205126,
+      0.165317,
+      0.18355,
+      0.18161
+    ],
+    "qualification": "Single CPU session; latency varied across trials and should be treated as a local reference, not a hardware-independent performance guarantee."
+  },
+  "test_count_reconciliation": {
+    "phase_12_reported_pass_count": 97,
+    "phase_13_1_collected_count": 115,
+    "difference": 18,
+    "explanation": "The 18 added collected cases are the next-token trace tests introduced after the earlier 97-test run. The current 115-test suite was collected and passed in the preceding final verification."
+  },
+  "phase_13_1_actions": {
+    "training_performed": false,
+    "tokenizer_retraining_performed": false,
+    "architecture_changed": false,
+    "existing_evaluation_reports_overwritten": false,
+    "checkpoint_or_dataset_files_modified": false
+  }
+}

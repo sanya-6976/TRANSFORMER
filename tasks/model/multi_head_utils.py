@@ -1,4 +1,3 @@
-import torch 
 
 def split_heads(x , num_heads):
     batch_size, sequence_length, embedding_dim = x.shape

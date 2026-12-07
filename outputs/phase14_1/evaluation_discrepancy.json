@@ -1,0 +1,91 @@
+{
+  "root_cause": "Historical candidates evaluated the in-memory model after the training loop, which corresponds to latest_checkpoint.pt. Phase 13.7 initially compared best_checkpoint.pt.",
+  "validation_targets": 65720,
+  "vocabulary_size": 569,
+  "candidates": [
+    {
+      "candidate_id": "continuation-1500-constant-seed42",
+      "historical_report": 3.3850828640938384,
+      "historical_matches_latest": true,
+      "historical_matches_best": false,
+      "latest": {
+        "checkpoint_step": 3350,
+        "checkpoint_sha256": "16914a1946c13904898b1185d7722902e5ab36b30eee8bf46f816d004edd71f8",
+        "cross_entropy": 3.3850828667638946,
+        "perplexity": 29.520438878035904,
+        "evaluated_next_token_targets": 65720
+      },
+      "best": {
+        "checkpoint_step": 3000,
+        "checkpoint_sha256": "afcb98fecabc68369b035274012c1611566437a6009b89864b55e95508adbbfb",
+        "cross_entropy": 3.4207138149751373,
+        "perplexity": 30.591243717171643,
+        "evaluated_next_token_targets": 65720
+      },
+      "difference_latest_minus_best": -0.035630948211242686
+    },
+    {
+      "candidate_id": "continuation-1500-cosine-seed42",
+      "historical_report": 3.390238883215265,
+      "historical_matches_latest": true,
+      "historical_matches_best": false,
+      "latest": {
+        "checkpoint_step": 3350,
+        "checkpoint_sha256": "1b64f991b2d6c1ce285128e40325d4afb10b14fa9a353911749ea99e656f9bc8",
+        "cross_entropy": 3.390238892154148,
+        "perplexity": 29.67304008018894,
+        "evaluated_next_token_targets": 65720
+      },
+      "best": {
+        "checkpoint_step": 3000,
+        "checkpoint_sha256": "6e6881cf24b7c643d4808b78af90f72f83a06f883b0bbfbfbe6a030292235650",
+        "cross_entropy": 3.41726001465531,
+        "perplexity": 30.485769917406454,
+        "evaluated_next_token_targets": 65720
+      },
+      "difference_latest_minus_best": -0.027021122501162065
+    },
+    {
+      "candidate_id": "continuation-500-constant-seed42",
+      "historical_report": 3.5068915299214174,
+      "historical_matches_latest": true,
+      "historical_matches_best": true,
+      "latest": {
+        "checkpoint_step": 2350,
+        "checkpoint_sha256": "3aec2a01e34ab9e448b6fbac0f0979d000fd4915932182036a5e7e9d1cc3cc1a",
+        "cross_entropy": 3.5068915275996297,
+        "perplexity": 33.34445619801399,
+        "evaluated_next_token_targets": 65720
+      },
+      "best": {
+        "checkpoint_step": 2350,
+        "checkpoint_sha256": "2b50266981fbe5fc3cbbb253dc3722a0db95078a67272a969139a9b3e112d831",
+        "cross_entropy": 3.5068915275996297,
+        "perplexity": 33.34445619801399,
+        "evaluated_next_token_targets": 65720
+      },
+      "difference_latest_minus_best": 0.0
+    },
+    {
+      "candidate_id": "continuation-500-cosine-seed42",
+      "historical_report": 3.4966773818486794,
+      "historical_matches_latest": true,
+      "historical_matches_best": true,
+      "latest": {
+        "checkpoint_step": 2350,
+        "checkpoint_sha256": "c1ac076362101c70c5d36dca778b7b638747ac5cd7c89905c7640785136f99d1",
+        "cross_entropy": 3.496677379642981,
+        "perplexity": 33.00560447568198,
+        "evaluated_next_token_targets": 65720
+      },
+      "best": {
+        "checkpoint_step": 2350,
+        "checkpoint_sha256": "076bd28fb7989c7f4ce8d459bcba765324b4dad3774885256a0f7caba82d01b2",
+        "cross_entropy": 3.496677379642981,
+        "perplexity": 33.00560447568198,
+        "evaluated_next_token_targets": 65720
+      },
+      "difference_latest_minus_best": 0.0
+    }
+  ]
+}

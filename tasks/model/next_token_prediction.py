@@ -1,4 +1,5 @@
-import torch 
+import torch
+
 
 def predict_next_token(logits):
 

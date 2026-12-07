@@ -1,5 +1,5 @@
-import torch 
-import torch.nn as nn 
+from torch import nn
+
 
 class FeedForward(nn.Module):
      def __init__(self, embedding_dim, expansion_factor=4, dropout=0.0):

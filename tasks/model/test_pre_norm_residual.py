@@ -1,5 +1,5 @@
-import torch 
-import torch.nn as nn 
+import torch
+from torch import nn
 
 from tasks.model.pre_norm_residual import PreNormResidual
 

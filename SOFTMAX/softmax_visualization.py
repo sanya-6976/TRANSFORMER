@@ -1,6 +1,6 @@
 
-import torch
 import matplotlib.pyplot as plt
+import torch
 
 tokens = ["sleeping", "running", "eating"]
 

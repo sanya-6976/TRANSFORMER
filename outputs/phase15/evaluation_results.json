@@ -1,0 +1,23 @@
+{
+  "independent_test": "BLOCKED",
+  "validation": {
+    "v1": {
+      "cross_entropy": 3.5722897559204845,
+      "perplexity": 35.59801065860963,
+      "evaluated_token_count": 65720,
+      "runtime_seconds": 5.162180099985562,
+      "checkpoint": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\checkpoints\\shakespeare_continuation\\best_checkpoint.pt",
+      "checkpoint_sha256": "ff8c75dfeac30b7d5a8fb108ecdef81fe71c086c072d995024389c23e7d390f7",
+      "checkpoint_step": 1850
+    },
+    "candidate": {
+      "cross_entropy": 3.3850828667638946,
+      "perplexity": 29.520438878035904,
+      "evaluated_token_count": 65720,
+      "runtime_seconds": 5.080267900018953,
+      "checkpoint": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase13\\candidate_runs\\continuation-1500-constant-seed42\\latest_checkpoint.pt",
+      "checkpoint_sha256": "16914a1946c13904898b1185d7722902e5ab36b30eee8bf46f816d004edd71f8",
+      "checkpoint_step": 3350
+    }
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "phase": "15",
+  "dataset_audit": {
+    "provenance": {
+      "raw_file": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\data\\raw\\tinyshakespeare.txt",
+      "raw_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "raw_characters": 1115394,
+      "description": "One local Tiny Shakespeare text file; no separate source identity or independent test corpus is recorded."
+    },
+    "split_method": {
+      "method": "chronological character split",
+      "train_ratio": 0.9,
+      "validation_ratio": 0.1,
+      "train_path": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\data\\processed\\train.txt",
+      "validation_path": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\data\\processed\\validation.txt"
+    },
+    "hashes": {
+      "raw": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
+      "train": "4733e860c36f77983e1d3e4ae65a390d9a5c9d5bc006cd6dc0db58067f8b88ce",
+      "validation": "706890f58d0eba1e9b67cce09fb4a6189f2604adcf4f64bc27a0a56b8f1d40b6",
+      "tokenizer": "189ea167a9a4b952c98c6a62f9f524a811c8fbd8fde24e23a0d22408ed071787"
+    },
+    "sizes": {
+      "raw_characters": 1115394,
+      "train_characters": 1003854,
+      "validation_characters": 111540,
+      "raw_equals_train_plus_validation": true,
+      "train_token_count": 570467,
+      "validation_token_count": 65721
+    },
+    "overlap": {
+      "raw_starts_with_train": true,
+      "raw_validation_offset": 1003854,
+      "exact_64_character_validation_windows_in_train": 0,
+      "validation_64_character_windows": 111477,
+      "exact_validation_unique_line_overlap_count": 31,
+      "train_unique_line_count": 23123,
+      "validation_unique_line_count": 2632,
+      "near_duplicate_assessment": "No exact 64-character validation window was found in training."
+    },
+    "independent_test_status": "BLOCKED",
+    "independent_test_reason": "The repository contains only the raw Tiny Shakespeare corpus and a chronological 90/10 split. Splitting validation again would not create genuinely independent test data.",
+    "tokenization": {
+      "status": "BPE tokenizer trained from training text",
+      "vocabulary_size": 569
+    }
+  },
+  "independent_test": {
+    "status": "BLOCKED",
+    "reason": "The repository contains only the raw Tiny Shakespeare corpus and a chronological 90/10 split. Splitting validation again would not create genuinely independent test data."
+  },
+  "validation_comparison": {
+    "v1": {
+      "cross_entropy": 3.5722897559204845,
+      "perplexity": 35.59801065860963,
+      "evaluated_token_count": 65720,
+      "runtime_seconds": 5.162180099985562,
+      "checkpoint": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\checkpoints\\shakespeare_continuation\\best_checkpoint.pt",
+      "checkpoint_sha256": "ff8c75dfeac30b7d5a8fb108ecdef81fe71c086c072d995024389c23e7d390f7",
+      "checkpoint_step": 1850
+    },
+    "candidate": {
+      "cross_entropy": 3.3850828667638946,
+      "perplexity": 29.520438878035904,
+      "evaluated_token_count": 65720,
+      "runtime_seconds": 5.080267900018953,
+      "checkpoint": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\experiments\\phase13\\candidate_runs\\continuation-1500-constant-seed42\\latest_checkpoint.pt",
+      "checkpoint_sha256": "16914a1946c13904898b1185d7722902e5ab36b30eee8bf46f816d004edd71f8",
+      "checkpoint_step": 3350
+    },
+    "absolute_cross_entropy_difference_candidate_minus_v1": -0.1872068891565899,
+    "relative_cross_entropy_difference": -0.05240529238881733
+  },
+  "generation_comparison": {
+    "status": "COMPLETED",
+    "run_count_v1": 30,
+    "run_count_candidate": 30,
+    "strategy_comparison": [
+      {
+        "strategy": "greedy",
+        "v1": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.1,
+          "repeated_bigram_ratio_mean": 0.8632478632478632,
+          "repeated_trigram_ratio_mean": 0.8157894736842106,
+          "output_length_chars_mean": 69.33333333333333,
+          "prompt_continuity_ratio_mean": 0.08095238095238096
+        },
+        "candidate": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.20833333333333334,
+          "repeated_bigram_ratio_mean": 0.6752136752136753,
+          "repeated_trigram_ratio_mean": 0.5877192982456141,
+          "output_length_chars_mean": 60.666666666666664,
+          "prompt_continuity_ratio_mean": 0.14761904761904762
+        }
+      },
+      {
+        "strategy": "temperature",
+        "v1": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.6083333333333333,
+          "repeated_bigram_ratio_mean": 0.05128205128205129,
+          "repeated_trigram_ratio_mean": 0.01315789473684209,
+          "output_length_chars_mean": 67.83333333333333,
+          "prompt_continuity_ratio_mean": 0.10634920634920635
+        },
+        "candidate": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.6291666666666667,
+          "repeated_bigram_ratio_mean": 0.05982905982905982,
+          "repeated_trigram_ratio_mean": 0.01754385964912279,
+          "output_length_chars_mean": 64.16666666666667,
+          "prompt_continuity_ratio_mean": 0.08174603174603175
+        }
+      },
+      {
+        "strategy": "top_k",
+        "v1": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.5041666666666667,
+          "repeated_bigram_ratio_mean": 0.17094017094017092,
+          "repeated_trigram_ratio_mean": 0.07017543859649122,
+          "output_length_chars_mean": 63.5,
+          "prompt_continuity_ratio_mean": 0.25396825396825395
+        },
+        "candidate": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.5416666666666666,
+          "repeated_bigram_ratio_mean": 0.16666666666666666,
+          "repeated_trigram_ratio_mean": 0.07894736842105265,
+          "output_length_chars_mean": 61.333333333333336,
+          "prompt_continuity_ratio_mean": 0.14761904761904762
+        }
+      },
+      {
+        "strategy": "top_p",
+        "v1": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.6333333333333333,
+          "repeated_bigram_ratio_mean": 0.05555555555555556,
+          "repeated_trigram_ratio_mean": 0.01315789473684209,
+          "output_length_chars_mean": 66.5,
+          "prompt_continuity_ratio_mean": 0.07380952380952381
+        },
+        "candidate": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.6458333333333334,
+          "repeated_bigram_ratio_mean": 0.04273504273504275,
+          "repeated_trigram_ratio_mean": 0.01754385964912279,
+          "output_length_chars_mean": 67.5,
+          "prompt_continuity_ratio_mean": 0.024603174603174603
+        }
+      },
+      {
+        "strategy": "combined",
+        "v1": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.39166666666666666,
+          "repeated_bigram_ratio_mean": 0.3333333333333333,
+          "repeated_trigram_ratio_mean": 0.16666666666666669,
+          "output_length_chars_mean": 63.833333333333336,
+          "prompt_continuity_ratio_mean": 0.27222222222222225
+        },
+        "candidate": {
+          "run_count": 6,
+          "unique_token_ratio_mean": 0.4875,
+          "repeated_bigram_ratio_mean": 0.20512820512820512,
+          "repeated_trigram_ratio_mean": 0.09649122807017546,
+          "output_length_chars_mean": 59.5,
+          "prompt_continuity_ratio_mean": 0.2222222222222222
+        }
+      }
+    ]
+  },
+  "human_evaluation": {
+    "status": "COMPLETED",
+    "evaluation_type": "UNBLINDED HUMAN EVALUATION",
+    "completed_comparisons": 30,
+    "total_comparisons": 30,
+    "results": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\outputs\\phase15\\human_evaluation_results.json",
+    "csv": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\outputs\\phase15\\human_evaluation_results.csv",
+    "report": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\outputs\\phase15\\human_evaluation_report.md",
+    "identity_key_was_revealed": true,
+    "blind_package_preserved": true,
+    "preferences": {
+      "v1.0": 9,
+      "Phase 14 candidate": 3,
+      "Tie": 18,
+      "Cannot decide": 0
+    },
+    "preference_percentages": {
+      "v1.0": 30.0,
+      "Phase 14 candidate": 10.0,
+      "Tie": 60.0,
+      "Cannot decide": 0.0
+    },
+    "quality": {
+      "Very poor": 0,
+      "Poor": 27,
+      "Average": 3,
+      "Good": 0,
+      "Excellent": 0
+    },
+    "quality_percentages": {
+      "Very poor": 0.0,
+      "Poor": 90.0,
+      "Average": 10.0,
+      "Good": 0.0,
+      "Excellent": 0.0
+    }
+  },
+  "evidence_table": [
+    {
+      "finding": "Dataset split integrity",
+      "classification": "Verified",
+      "evidence": "Chronological 90/10 split exactly reconstructs raw corpus; 0 exact 64-character validation windows overlap training"
+    },
+    {
+      "finding": "Independent test availability",
+      "classification": "Blocked",
+      "evidence": "No separate corpus or genuinely independent held-out partition exists"
+    },
+    {
+      "finding": "v1.0/candidate validation comparison",
+      "classification": "Promising but provisional",
+      "evidence": "Candidate CE 3.385083 versus v1.0 3.572290 on existing validation data"
+    },
+    {
+      "finding": "Controlled generation",
+      "classification": "Verified",
+      "evidence": "30 runs per model across 5 strategies, 3 prompts, and 2 seeds"
+    },
+    {
+      "finding": "Automatic repetition/diversity",
+      "classification": "Verified diagnostic",
+      "evidence": "Candidate improves greedy repetition metrics; sampling strategy results are mixed"
+    },
+    {
+      "finding": "Human blind evaluation",
+      "classification": "Completed; unblinded",
+      "evidence": "30 ratings completed after identity-key revelation; not a fully blind evaluation"
+    },
+    {
+      "finding": "Release qualification",
+      "classification": "Blocked",
+      "evidence": "Independent test and remaining evidence gaps prevent release"
+    }
+  ],
+  "finding_status": {
+    "dataset_split_integrity": "Verified",
+    "independent_test_availability": "Blocked",
+    "strict_checkpoint_loading": "Verified",
+    "controlled_generation": "Verified",
+    "human_generation_review": "Completed; unblinded human evaluation",
+    "candidate_validation_improvement": "Promising but provisional",
+    "human_blind_evaluation": "Not applicable: identity key was revealed"
+  },
+  "release_recommendation": "D — RELEASE DECISION BLOCKED BY MISSING EVIDENCE"
+}

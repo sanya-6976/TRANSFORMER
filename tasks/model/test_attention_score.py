@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.attention_score import AttentionScores
 
-
 # Manually defined Query matrix
 Q = torch.tensor([
     [1.0, 0.0],

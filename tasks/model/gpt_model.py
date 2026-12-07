@@ -1,10 +1,9 @@
 
-import torch
-import torch.nn as nn
+from torch import nn
 
 from tasks.model.input_embedding import InputEmbedding
-from tasks.model.transformer_stack import TransformerStack
 from tasks.model.language_model_head import LanguageModelHead
+from tasks.model.transformer_stack import TransformerStack
 
 
 class GPTModel(nn.Module):

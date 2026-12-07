@@ -1,7 +1,8 @@
 
-import torch
-import torch.nn as nn
 import math
+
+import torch
+from torch import nn
 
 
 class SinusoidalPositionalEncoding(nn.Module):
@@ -25,11 +26,17 @@ class SinusoidalPositionalEncoding(nn.Module):
         pe[:, 0::2] = torch.sin(positions * div_term)
 
         # Apply cosine to odd dimensions
-        pe[:, 1::2] = torch.cos(positions * div_term)
+        pe[:, 1::2] = torch.cos(
+            positions * div_term[:pe[:, 1::2].shape[1]]
+        )
 
         # Store encoding without making it trainable
         self.register_buffer("pe", pe)
 
     def forward(self, sequence_length):
+        if not 0 <= sequence_length <= self.pe.shape[0]:
+            raise ValueError(
+                "sequence_length must be within the configured maximum"
+            )
 
         return self.pe[:sequence_length]

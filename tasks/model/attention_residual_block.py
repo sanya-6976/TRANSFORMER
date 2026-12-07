@@ -1,7 +1,7 @@
-import torch
-import torch.nn as nn
+from torch import nn
 
 from tasks.model.multi_head_casual_attention import MultiHeadCausalAttention
+
 
 class AttentionResidualBlock(nn.Module):
 
@@ -20,7 +20,10 @@ class AttentionResidualBlock(nn.Module):
 
         normalized = self.layer_norm(x)
 
-        attention_output, _ = self.attention(normalized)
+        attention_output, _ = self.attention(
+            normalized,
+            need_weights=False,
+        )
 
         output = x + attention_output
 

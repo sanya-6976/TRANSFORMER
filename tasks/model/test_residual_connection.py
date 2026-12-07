@@ -1,4 +1,4 @@
-import torch 
+import torch
 
 from tasks.model.residual_connection import ResidualConnection
 

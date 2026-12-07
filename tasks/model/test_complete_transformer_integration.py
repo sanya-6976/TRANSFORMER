@@ -3,7 +3,6 @@ import torch
 from tasks.model.input_embedding import InputEmbedding
 from tasks.model.transformer_stack import TransformerStack
 
-
 torch.manual_seed(42)
 
 

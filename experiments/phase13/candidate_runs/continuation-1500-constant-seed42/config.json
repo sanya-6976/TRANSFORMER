@@ -1,0 +1,96 @@
+{
+  "phase": "13.3",
+  "candidate_id": "continuation-1500-constant-seed42",
+  "started_at_utc": "2026-12-06T18:08:53.490202+00:00",
+  "initialization": {
+    "type": "continued from selected best checkpoint",
+    "checkpoint": "checkpoints\\shakespeare_continuation\\best_checkpoint.pt",
+    "checkpoint_sha256": "FF8C75DFEAC30B7D5A8FB108ECDEF81FE71C086C072D995024389C23E7D390F7",
+    "checkpoint_step": 1850,
+    "initial_model_state_sha256": "6ba711c7f5ef58d2cfb1b96280acfff72b7029e450ce94c909783c7c4fb22ae2",
+    "optimizer_state_restored": true,
+    "legacy_checkpoint_rng_state_restored": false,
+    "rng_note": "The source checkpoint has no RNG state. Each candidate uses the same seed-controlled process setup; this is a matched start, not exact continuation of the historical random stream."
+  },
+  "experiment": {
+    "factor": "additional training updates and learning-rate schedule",
+    "additional_updates": 1500,
+    "global_start_step": 1851,
+    "global_final_step": 3350,
+    "schedule": "constant",
+    "base_learning_rate": 0.0003,
+    "cosine_schedule": null,
+    "seed": 42,
+    "deterministic": true,
+    "device": "cpu",
+    "cpu_threads": 10,
+    "batch_size": 2,
+    "block_size": 64,
+    "eval_interval": 500,
+    "eval_iters": 10,
+    "max_grad_norm": 1.0,
+    "optimizer": {
+      "lr": 0.0003,
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.01,
+      "amsgrad": false,
+      "maximize": false
+    },
+    "architecture": {
+      "vocab_size": 569,
+      "block_size": 64,
+      "embedding_dim": 128,
+      "num_heads": 4,
+      "num_layers": 6,
+      "expansion_factor": 4,
+      "dropout": 0.0,
+      "tie_weights": true
+    }
+  },
+  "environment": {
+    "seed": 42,
+    "seeded_rngs": [
+      "python.random",
+      "numpy.random",
+      "torch.cpu",
+      "torch.cuda (when available)"
+    ],
+    "deterministic": true,
+    "python_version": "3.15.2",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "numpy_version": "2.5.5",
+    "pytorch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_version": null,
+    "cuda_devices": [],
+    "cpu_threads": 10,
+    "deterministic_algorithms": true,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "artifacts": {
+    "baseline_checkpoint_sha256": "FF8C75DFEAC30B7D5A8FB108ECDEF81FE71C086C072D995024389C23E7D390F7",
+    "tokenizer_sha256": "189EA167A9A4B952C98C6A62F9F524A811C8FBD8FDE24E23A0D22408ED071787",
+    "train_split_sha256": "4733E860C36F77983E1D3E4AE65A390D9A5C9D5BC006CD6DC0DB58067F8B88CE",
+    "validation_split_sha256": "706890F58D0EBA1E9B67CCE09FB4A6189F2604ADCF4F64BC27A0A56B8F1D40B6"
+  },
+  "source_fingerprint": {
+    "sha256": "65221aa08755bd7538670c780af43d1364c19ded98342fe5f497830f880c9981",
+    "files": {
+      "tasks\\training\\run_phase13_experiment.py": "5fafddba62cd9548dc048092f4ebe011905947e0c07e70f0e702d24b3f64e9c1",
+      "tasks\\training\\trainer.py": "ccf8030bca6868745281c79f07ba6f08bd561b4dababc7b2b11ca35b55a045c4",
+      "tasks\\training\\checkpoint.py": "d89cc9095e3d3227a22b4a59bb4d7981c997193482a2ffc0ac2c3f7221367545",
+      "tasks\\training\\reproducibility.py": "7810c59217cabf04d287224abaee6d4f1a0c938b7d5b826fe54b74e9bb492651",
+      "tasks\\training\\evaluate_full_dataset.py": "58cd0aec70386596ff3ad199240aa2abeb408bbfba92ec3808b130e86e5115e5",
+      "tasks\\model\\evaluate_generation_quality.py": "eeae4e2b7b4bc81b8e7977ea54cc3cfa2054201017e4bae8f912a4e7c943bbc7",
+      "tasks\\model\\generation.py": "a0ec9639cc17adbeb869aa2da01fbaf66348d4636f29d9018cf259f8832380b8",
+      "tasks\\model\\gpt_model.py": "a072224b9d8afa6bc38826499c6fcaee194e62ce0dd8353860d3d0b3320b1d43"
+    }
+  }
+}

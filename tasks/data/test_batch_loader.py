@@ -1,6 +1,7 @@
-import torch  
+import torch
 
-from tasks.data.batch_loader import  get_batch 
+from tasks.data.batch_loader import get_batch
+
 
 def test_batch_shapes():
 

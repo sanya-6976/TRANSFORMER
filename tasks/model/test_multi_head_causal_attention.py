@@ -1,8 +1,6 @@
-import torch 
+import torch
 
-from tasks.model.multi_head_casual_attention import (
-    MultiHeadCausalAttention
-)
+from tasks.model.multi_head_casual_attention import MultiHeadCausalAttention
 
 # Reproducible random values
 torch.manual_seed(42)

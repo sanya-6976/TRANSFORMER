@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.embedding import TokenEmbedding
 
-
 # Model configuration
 vocab_size = 100
 embedding_dim = 16

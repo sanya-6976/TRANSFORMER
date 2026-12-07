@@ -1,5 +1,6 @@
-import torch 
-from tasks.model.language_model_head import LanguageModelHead 
+import torch
+
+from tasks.model.language_model_head import LanguageModelHead
 
 torch.manual_seed(42)
 

@@ -6,7 +6,6 @@ import torch
 
 from tasks.model.generate_text import load_model_and_tokenizer
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -14,7 +13,7 @@ def test_next_token_probabilities():
 
     print("\nLoading trained model...")
 
-    model, tokenizer, device, config = (
+    model, tokenizer, device, _ = (
         load_model_and_tokenizer()
     )
 
@@ -74,7 +73,7 @@ def test_next_token_probabilities():
         print(
             f"{rank:2}. "
             f"ID={token_id:3} | "
-            f"TOKEN={repr(token):20} | "
+            f"TOKEN={token!r:20} | "
             f"PROBABILITY={probability:.6f} "
             f"({probability * 100:.2f}%)"
         )

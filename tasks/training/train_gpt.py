@@ -1,10 +1,10 @@
-
 from pathlib import Path
 
 import torch
 
 from tasks.data.prepare_bpe_data import prepare_bpe_data
 from tasks.model.gpt_model import GPTModel
+from tasks.training.reproducibility import seed_everything
 from tasks.training.trainer import train_model
 
 # ============================================================
@@ -18,12 +18,21 @@ TOKENIZER_PATH = PROJECT_ROOT / "data/tokenized/bpe_tokenizer.json"
 # Keep this experiment separate from the original smoke test.
 EXPERIMENT_NAME = "shakespeare_1000_step"
 
-CHECKPOINT_DIR = (PROJECT_ROOT / "checkpoints" / EXPERIMENT_NAME)
-OUTPUT_DIR = (PROJECT_ROOT / "outputs"/ EXPERIMENT_NAME)
+CHECKPOINT_DIR = PROJECT_ROOT / "checkpoints" / EXPERIMENT_NAME
+OUTPUT_DIR = PROJECT_ROOT / "outputs" / EXPERIMENT_NAME
 
 LATEST_CHECKPOINT = CHECKPOINT_DIR / "latest_checkpoint.pt"
 BEST_CHECKPOINT = CHECKPOINT_DIR / "best_checkpoint.pt"
 LOSS_PLOT = OUTPUT_DIR / "training_loss.png"
+
+
+def _ensure_checkpoint_destinations_available():
+    for path in (
+        LATEST_CHECKPOINT,
+        BEST_CHECKPOINT,
+    ):
+        if path.exists():
+            raise FileExistsError(f"Refusing to overwrite baseline checkpoint: {path}")
 
 
 # ============================================================
@@ -45,22 +54,29 @@ NUM_HEADS = 4
 NUM_LAYERS = 6
 EXPANSION_FACTOR = 4
 DROPOUT = 0.0
+SEED = 42
+DETERMINISTIC = True
 
 
 # ============================================================
 # 3. MAIN TRAINING FUNCTION
 # ============================================================
 
+
 def main():
+    _ensure_checkpoint_destinations_available()
+    reproducibility = seed_everything(
+        seed=SEED,
+        deterministic=DETERMINISTIC,
+    )
 
     print("\n" + "=" * 60)
     print("GPT TRAINING")
     print("=" * 60)
+    print(f"Seed: {SEED} | Deterministic algorithms: {DETERMINISTIC}")
 
     # Select available hardware.
-    device = torch.device(
-        "cuda" if torch.cuda.is_available() else "cpu"
-    )
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     print(f"\nTraining device: {device}")
 
@@ -68,15 +84,9 @@ def main():
     # STEP 1: PREPARE EXPERIMENT DIRECTORIES
     # --------------------------------------------------------
 
-    CHECKPOINT_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    CHECKPOINT_DIR.mkdir(parents=True, exist_ok=True)
 
-    OUTPUT_DIR.mkdir(
-        parents=True,
-        exist_ok=True
-    )
+    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     print(f"Experiment: {EXPERIMENT_NAME}")
     print(f"Checkpoint directory: {CHECKPOINT_DIR}")
@@ -88,9 +98,7 @@ def main():
 
     print("\nLoading BPE data...")
 
-    train_data, val_data, tokenizer = prepare_bpe_data(
-        tokenizer_path=TOKENIZER_PATH
-    )
+    train_data, val_data, tokenizer = prepare_bpe_data(tokenizer_path=TOKENIZER_PATH)
 
     vocab_size = tokenizer.vocab_size
 
@@ -113,13 +121,11 @@ def main():
         num_layers=NUM_LAYERS,
         expansion_factor=EXPANSION_FACTOR,
         dropout=DROPOUT,
-        tie_weights=True
+        tie_weights=True,
     ).to(device)
 
     parameter_count = sum(
-        parameter.numel()
-        for parameter in model.parameters()
-        if parameter.requires_grad
+        parameter.numel() for parameter in model.parameters() if parameter.requires_grad
     )
 
     print(f"Trainable parameters: {parameter_count:,}")
@@ -128,10 +134,7 @@ def main():
     # STEP 3: INITIALIZE OPTIMIZER
     # --------------------------------------------------------
 
-    optimizer = torch.optim.AdamW(
-        model.parameters(),
-        lr=LEARNING_RATE
-    )
+    optimizer = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE)
 
     print("Optimizer: AdamW")
     print(f"Learning rate: {LEARNING_RATE}")
@@ -143,9 +146,7 @@ def main():
     training_config = {
         "vocab_size": vocab_size,
         "num_merges": len(tokenizer.merges),
-        "tokenizer_path": str(
-            TOKENIZER_PATH.relative_to(PROJECT_ROOT)
-        ),
+        "tokenizer_path": str(TOKENIZER_PATH.relative_to(PROJECT_ROOT)),
         "batch_size": BATCH_SIZE,
         "block_size": BLOCK_SIZE,
         "max_steps": MAX_STEPS,
@@ -159,7 +160,10 @@ def main():
         "expansion_factor": EXPANSION_FACTOR,
         "dropout": DROPOUT,
         "tie_weights": True,
-        "device": str(device)
+        "device": str(device),
+        "seed": SEED,
+        "deterministic": DETERMINISTIC,
+        "reproducibility": reproducibility,
     }
 
     # --------------------------------------------------------

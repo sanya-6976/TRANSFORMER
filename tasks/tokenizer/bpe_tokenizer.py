@@ -2,6 +2,7 @@
 import json
 import re
 from collections import Counter
+from itertools import pairwise
 from pathlib import Path
 
 from tasks.tokenizer.base_tokenizer import BaseTokenizer
@@ -20,6 +21,9 @@ class BPETokenizer(BaseTokenizer):
         self.merges = []
         self.token_to_id = {}
         self.id_to_token = {}
+        self._encode_cache = {}
+        self._cached_merges_snapshot = None
+        self._merge_ranks = {}
 
     @property
     def vocab_size(self):
@@ -68,6 +72,9 @@ class BPETokenizer(BaseTokenizer):
         }
 
         self.merges = []
+        self._encode_cache.clear()
+        self._cached_merges_snapshot = None
+        self._merge_ranks = {}
 
         for step in range(self.num_merges):
 
@@ -76,7 +83,7 @@ class BPETokenizer(BaseTokenizer):
             # Count pairs, considering word frequency
             for word, tokens in sequences.items():
 
-                for pair in zip(tokens, tokens[1:]):
+                for pair in pairwise(tokens):
                     pair_counts[pair] += word_counts[word]
 
             if not pair_counts:
@@ -90,9 +97,9 @@ class BPETokenizer(BaseTokenizer):
             self.merges.append(best_pair)
 
             # Apply the merge to every unique word
-            for word in sequences:
+            for word, tokens in sequences.items():
                 sequences[word] = self.merge_pair(
-                    sequences[word],
+                    tokens,
                     best_pair
                 )
 
@@ -127,6 +134,41 @@ class BPETokenizer(BaseTokenizer):
 
         return self
 
+    def _refresh_encode_cache(self):
+        if self._cached_merges_snapshot != self.merges:
+            self._encode_cache.clear()
+            self._cached_merges_snapshot = list(self.merges)
+            special_tokens = set(self.SPECIAL_TOKENS)
+            self._merge_ranks = {}
+            for rank, pair in enumerate(self.merges):
+                if pair[0] + pair[1] in special_tokens:
+                    continue
+                if pair not in self._merge_ranks:
+                    self._merge_ranks[pair] = rank
+
+    def _encode_word(self, unit):
+        cached = self._encode_cache.get(unit)
+        if cached is not None:
+            return cached
+
+        tokens = list(unit)
+        merge_ranks = self._merge_ranks
+        while len(tokens) > 1:
+            best_pair = None
+            best_rank = None
+            for pair in pairwise(tokens):
+                rank = merge_ranks.get(pair)
+                if rank is not None and (best_rank is None or rank < best_rank):
+                    best_rank = rank
+                    best_pair = pair
+            if best_pair is None:
+                break
+            tokens = self.merge_pair(tokens, best_pair)
+
+        result = tuple(tokens)
+        self._encode_cache[unit] = result
+        return result
+
     def encode(self, text):
         if not isinstance(text, str):
             raise TypeError("Input text must be a string")
@@ -134,22 +176,17 @@ class BPETokenizer(BaseTokenizer):
         if not self.token_to_id:
             raise RuntimeError("Train or load the tokenizer first")
 
+        self._refresh_encode_cache()
+
         encoded_tokens = []
 
         for unit in self.split_text(text):
 
             # Preserve whitespace without merging it
             if unit.isspace():
-                tokens = list(unit)
-
+                encoded_tokens.extend(unit)
             else:
-                tokens = list(unit)
-
-                # Apply learned merges in training order
-                for pair in self.merges:
-                    tokens = self.merge_pair(tokens, pair)
-
-            encoded_tokens.extend(tokens)
+                encoded_tokens.extend(self._encode_word(unit))
 
         unknown_id = self.token_to_id[self.UNK_TOKEN]
 
@@ -164,7 +201,6 @@ class BPETokenizer(BaseTokenizer):
         if not self.id_to_token:
             raise RuntimeError("Train or load the tokenizer first")
 
-        special_tokens = set(self.SPECIAL_TOKENS)
         decoded_tokens = []
 
         for token_id in token_ids:

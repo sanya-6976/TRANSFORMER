@@ -1,4 +1,5 @@
-import torch 
+import torch
+
 from tasks.model.layer_norm import LayerNorm
 
 torch.manual_seed(42)

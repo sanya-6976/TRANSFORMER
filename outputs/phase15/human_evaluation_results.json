@@ -1,0 +1,388 @@
+{
+  "evaluation_name": "Phase 15 Human Evaluation — 30 Comparisons",
+  "evaluation_status": "COMPLETED",
+  "evaluation_type": "UNBLINDED HUMAN EVALUATION",
+  "completed_comparisons": 30,
+  "total_comparisons": 30,
+  "completion_percentage": 100.0,
+  "identity_mapping": {
+    "v1.0": "original protected checkpoint",
+    "candidate": "Phase 14 experimental candidate",
+    "identity_key_reference": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\outputs\\phase15\\blind_evaluation_package\\identity_key.json"
+  },
+  "aggregate": {
+    "preference_totals": {
+      "v1.0": 9,
+      "Phase 14 candidate": 3,
+      "Tie": 18,
+      "Cannot decide": 0
+    },
+    "preference_percentages": {
+      "v1.0": 30.0,
+      "Phase 14 candidate": 10.0,
+      "Tie": 60.0,
+      "Cannot decide": 0.0
+    },
+    "quality_totals": {
+      "Very poor": 0,
+      "Poor": 27,
+      "Average": 3,
+      "Good": 0,
+      "Excellent": 0
+    },
+    "quality_percentages": {
+      "Very poor": 0.0,
+      "Poor": 90.0,
+      "Average": 10.0,
+      "Good": 0.0,
+      "Excellent": 0.0
+    },
+    "total": 30
+  },
+  "individual_records": [
+    {
+      "comparison_id": "BLIND-001",
+      "strategy": "greedy",
+      "seed": 42,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-002",
+      "strategy": "greedy",
+      "seed": 123,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "Both outputs are repetitive and incoherent.",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-003",
+      "strategy": "temperature",
+      "seed": 42,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "B",
+      "resolved_preference": "v1.0",
+      "quality": "Average",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-004",
+      "strategy": "temperature",
+      "seed": 123,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "B",
+      "resolved_preference": "v1.0",
+      "quality": "Average",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-005",
+      "strategy": "top_k",
+      "seed": 42,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "A",
+      "resolved_preference": "v1.0",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-006",
+      "strategy": "top_k",
+      "seed": 123,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-007",
+      "strategy": "top_p",
+      "seed": 42,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "B",
+      "resolved_preference": "v1.0",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-008",
+      "strategy": "top_p",
+      "seed": 123,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "A",
+      "resolved_preference": "v1.0",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-009",
+      "strategy": "combined",
+      "seed": 42,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "A",
+      "resolved_preference": "Phase 14 candidate",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-010",
+      "strategy": "combined",
+      "seed": 123,
+      "prompt_name": "dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-011",
+      "strategy": "greedy",
+      "seed": 42,
+      "prompt_name": "question",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-012",
+      "strategy": "greedy",
+      "seed": 123,
+      "prompt_name": "question",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-013",
+      "strategy": "temperature",
+      "seed": 42,
+      "prompt_name": "question",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-014",
+      "strategy": "temperature",
+      "seed": 123,
+      "prompt_name": "question",
+      "anonymous_preference": "A",
+      "resolved_preference": "Phase 14 candidate",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-015",
+      "strategy": "top_k",
+      "seed": 42,
+      "prompt_name": "question",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-016",
+      "strategy": "top_k",
+      "seed": 123,
+      "prompt_name": "question",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-017",
+      "strategy": "top_p",
+      "seed": 42,
+      "prompt_name": "question",
+      "anonymous_preference": "A",
+      "resolved_preference": "v1.0",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-018",
+      "strategy": "top_p",
+      "seed": 123,
+      "prompt_name": "question",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-019",
+      "strategy": "combined",
+      "seed": 42,
+      "prompt_name": "question",
+      "anonymous_preference": "A",
+      "resolved_preference": "Phase 14 candidate",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-020",
+      "strategy": "combined",
+      "seed": 123,
+      "prompt_name": "question",
+      "anonymous_preference": "B",
+      "resolved_preference": "v1.0",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-021",
+      "strategy": "greedy",
+      "seed": 42,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-022",
+      "strategy": "greedy",
+      "seed": 123,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-023",
+      "strategy": "temperature",
+      "seed": 42,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-024",
+      "strategy": "temperature",
+      "seed": 123,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "A",
+      "resolved_preference": "v1.0",
+      "quality": "Average",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-025",
+      "strategy": "top_k",
+      "seed": 42,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-026",
+      "strategy": "top_k",
+      "seed": 123,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-027",
+      "strategy": "top_p",
+      "seed": 42,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-028",
+      "strategy": "top_p",
+      "seed": 123,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-029",
+      "strategy": "combined",
+      "seed": 42,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "A",
+      "resolved_preference": "v1.0",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    },
+    {
+      "comparison_id": "BLIND-030",
+      "strategy": "combined",
+      "seed": 123,
+      "prompt_name": "descriptive_dialogue",
+      "anonymous_preference": "Tie",
+      "resolved_preference": "Tie",
+      "quality": "Poor",
+      "reason": "No additional reason provided",
+      "evaluation_status": "COMPLETED"
+    }
+  ],
+  "preservation": {
+    "blind_comparisons_sha256": "e2121d373b87b345d4c8ab97ed16d99887f8ffd6597ac1f3e975910d35ca0b47",
+    "identity_key_sha256": "8f9719dad6e7e6a1c1610d015a53435c96f7a1db81961bd61a1c44007d6be59a",
+    "blind_comparisons_sha256_before_ingestion": "e2121d373b87b345d4c8ab97ed16d99887f8ffd6597ac1f3e975910d35ca0b47",
+    "identity_key_sha256_before_ingestion": "8f9719dad6e7e6a1c1610d015a53435c96f7a1db81961bd61a1c44007d6be59a"
+  },
+  "limitations": [
+    "The identity key was revealed during the evaluation process.",
+    "This is an unblinded human evaluation, not a fully blind evaluation.",
+    "No independent test set exists.",
+    "Thirty comparisons are not enough to establish general language-model superiority.",
+    "No statistical significance is claimed."
+  ],
+  "release_recommendation": "D — RELEASE DECISION BLOCKED BY MISSING EVIDENCE"
+}

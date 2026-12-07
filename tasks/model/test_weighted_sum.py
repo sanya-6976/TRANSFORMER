@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.weighted_sum import WeightedSum
 
-
 # Attention probability matrix
 attention_weights = torch.tensor([
     [0.7, 0.2, 0.1],

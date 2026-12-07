@@ -1,6 +1,7 @@
-from pathlib import Path 
+from pathlib import Path
 
-from tasks.tokenizer.bpe_tokenizer import BPETokenizer 
+from tasks.tokenizer.bpe_tokenizer import BPETokenizer
+
 
 def main():
 

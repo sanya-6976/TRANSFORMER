@@ -1,6 +1,6 @@
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 class LanguageModelLoss(nn.Module):
@@ -11,6 +11,24 @@ class LanguageModelLoss(nn.Module):
         self.loss_function = nn.CrossEntropyLoss()
 
     def forward(self, logits, targets):
+
+        if logits.ndim != 3:
+            raise ValueError(
+                "logits must have shape (batch_size, sequence_length, vocab_size)"
+            )
+
+        if targets.ndim != 2:
+            raise ValueError(
+                "targets must have shape (batch_size, sequence_length)"
+            )
+
+        if targets.shape != logits.shape[:2]:
+            raise ValueError(
+                "targets dimensions must match logits batch and sequence dimensions"
+            )
+
+        if targets.dtype != torch.long:
+            raise TypeError("targets must have dtype torch.long")
 
         # Get dimensions
         batch_size, sequence_length, vocab_size = logits.shape
@@ -28,6 +46,11 @@ class LanguageModelLoss(nn.Module):
 
         # Calculate cross-entropy loss
         loss = self.loss_function(logits, targets)
+
+        if not torch.isfinite(loss):
+            raise FloatingPointError(
+                "Language model loss must be finite"
+            )
 
         return loss
 

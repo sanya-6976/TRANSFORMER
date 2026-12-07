@@ -1,6 +1,5 @@
 
-import torch
-import torch.nn as nn
+from torch import nn
 
 from tasks.model.embedding import TokenEmbedding
 from tasks.model.positional_embedding import PositionalEmbedding

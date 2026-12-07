@@ -5,7 +5,6 @@ from pathlib import Path
 import torch
 from torch import nn
 
-
 from tasks.training.checkpoint import (
     load_checkpoint,
     save_checkpoint,

@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.qkv_projection import QKVProjection
 
-
 # Configuration
 batch_size = 2
 sequence_length = 3

@@ -7,7 +7,6 @@ from tasks.model.language_model_loss import LanguageModelLoss
 from tasks.training.checkpoint import save_checkpoint
 from tasks.training.plot_loss import plot_loss
 
-
 # ==================================================
 # 1. ESTIMATE TRAINING / VALIDATION LOSS
 # ==================================================
@@ -37,29 +36,36 @@ def estimate_loss(
         "val": val_data
     }
 
-    for split, data in datasets.items():
+    fork_devices = []
+    dev = torch.device(device)
+    if dev.type == "cuda" and torch.cuda.is_available():
+        fork_devices = [dev.index if dev.index is not None else torch.cuda.current_device()]
 
-        losses = []
+    try:
+        with torch.random.fork_rng(devices=fork_devices, enabled=True):
+            for split, data in datasets.items():
 
-        for _ in range(eval_iters):
+                losses = []
 
-            x, y = get_batch(
-                data=data,
-                batch_size=batch_size,
-                block_size=block_size,
-                device=device
-            )
+                for _ in range(eval_iters):
 
-            logits = model(x)
+                    x, y = get_batch(
+                        data=data,
+                        batch_size=batch_size,
+                        block_size=block_size,
+                        device=device
+                    )
 
-            loss = loss_function(logits, y)
+                    logits = model(x)
 
-            losses.append(loss.item())
+                    loss = loss_function(logits, y)
 
-        results[split] = sum(losses) / len(losses)
+                    losses.append(loss.item())
 
-    # Restore the previous model mode.
-    model.train(was_training)
+                results[split] = sum(losses) / len(losses)
+    finally:
+        # Restore the previous model mode even on failure.
+        model.train(was_training)
 
     return results
 
@@ -86,7 +92,8 @@ def train_model(
     extra_config=None,
     start_step=0,
     initial_history=None,
-    best_val_loss=None
+    best_val_loss=None,
+    scheduler=None,
 ):
 
     # --------------------------------------------------
@@ -203,6 +210,8 @@ def train_model(
 
         # 7. Update model parameters.
         optimizer.step()
+        if scheduler is not None:
+            scheduler.step()
 
         # --------------------------------------------------
         # STEP 5: EVALUATION AND CHECKPOINT SAVING
@@ -244,7 +253,8 @@ def train_model(
                 step=step,
                 history=history,
                 path=latest_checkpoint_path,
-                config=config
+                config=config,
+                scheduler=scheduler,
             )
 
             # ------------------------------------------
@@ -261,7 +271,8 @@ def train_model(
                     step=step,
                     history=history,
                     path=best_checkpoint_path,
-                    config=config
+                    config=config,
+                    scheduler=scheduler,
                 )
 
                 print(

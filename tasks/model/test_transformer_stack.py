@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.transformer_stack import TransformerStack
 
-
 # Reproducibility
 torch.manual_seed(42)
 

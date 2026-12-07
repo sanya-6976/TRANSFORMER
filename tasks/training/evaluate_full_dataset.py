@@ -1,13 +1,16 @@
 
-from pathlib import Path
 import argparse
+from pathlib import Path
 
 import torch
 import torch.nn.functional as F
 
 from tasks.data.prepare_bpe_data import prepare_bpe_data
 from tasks.model.gpt_model import GPTModel
-
+from tasks.training.checkpoint import (
+    extract_model_config,
+    resolve_tokenizer_path,
+)
 
 # ==================================================
 # 1. PROJECT PATHS
@@ -18,7 +21,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CHECKPOINT_PATH = (
     PROJECT_ROOT
     / "checkpoints"
-    / "shakespeare_1000_step"
+    / "shakespeare_continuation"
     / "best_checkpoint.pt"
 )
 
@@ -100,49 +103,54 @@ def evaluate_full_dataset(
     previous_end = 0
     start = 0
 
-    model.eval()
+    was_training = model.training
 
-    with torch.inference_mode():
+    try:
+        model.eval()
 
-        while start < len(data) - 1:
+        with torch.inference_mode():
 
-            end = min(
-                start + block_size,
-                len(data) - 1
-            )
+            while start < len(data) - 1:
 
-            x = data[start:end].unsqueeze(0).to(device)
+                end = min(
+                    start + block_size,
+                    len(data) - 1
+                )
 
-            y = data[start + 1:end + 1].unsqueeze(0).to(device)
+                x = data[start:end].unsqueeze(0).to(device)
 
-            logits = model(x)
+                y = data[start + 1:end + 1].unsqueeze(0).to(device)
 
-            score_start = max(
-                0,
-                previous_end - start
-            )
+                logits = model(x)
 
-            selected_logits = logits[:, score_start:, :]
-            selected_targets = y[:, score_start:]
+                score_start = max(
+                    0,
+                    previous_end - start
+                )
 
-            loss_sum = F.cross_entropy(
-                selected_logits.reshape(
-                    -1,
-                    selected_logits.shape[-1]
-                ),
-                selected_targets.reshape(-1),
-                reduction="sum"
-            )
+                selected_logits = logits[:, score_start:, :]
+                selected_targets = y[:, score_start:]
 
-            total_loss += loss_sum.item()
-            total_tokens += selected_targets.numel()
+                loss_sum = F.cross_entropy(
+                    selected_logits.reshape(
+                        -1,
+                        selected_logits.shape[-1]
+                    ),
+                    selected_targets.reshape(-1),
+                    reduction="sum"
+                )
 
-            previous_end = end
+                total_loss += loss_sum.item()
+                total_tokens += selected_targets.numel()
 
-            if end == len(data) - 1:
-                break
+                previous_end = end
 
-            start += stride
+                if end == len(data) - 1:
+                    break
+
+                start += stride
+    finally:
+        model.train(was_training)
 
     expected_tokens = len(data) - 1
 
@@ -183,7 +191,11 @@ def main():
         weights_only=True
     )
 
-    config = checkpoint["config"]
+    config = extract_model_config(checkpoint)
+    tokenizer_path = resolve_tokenizer_path(
+        checkpoint,
+        project_root=PROJECT_ROOT,
+    )
 
     print(f"Checkpoint: {checkpoint_path}")
     print(f"Training step: {checkpoint['step']}")
@@ -191,7 +203,7 @@ def main():
     train_data, val_data, tokenizer = prepare_bpe_data(
         train_path=TRAIN_PATH,
         val_path=VAL_PATH,
-        tokenizer_path=TOKENIZER_PATH
+        tokenizer_path=tokenizer_path
     )
 
     if tokenizer.vocab_size != config["vocab_size"]:
@@ -213,7 +225,8 @@ def main():
     )
 
     model.load_state_dict(
-        checkpoint["model_state_dict"]
+        checkpoint["model_state_dict"],
+        strict=True,
     )
 
     device = torch.device("cpu")

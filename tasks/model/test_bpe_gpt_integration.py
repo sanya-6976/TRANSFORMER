@@ -5,6 +5,7 @@ from tasks.data.prepare_bpe_data import prepare_bpe_data
 from tasks.model.gpt_model import GPTModel
 from tasks.model.language_model_loss import LanguageModelLoss
 
+
 def main():
 
     torch.manual_seed(42)
@@ -25,7 +26,7 @@ def main():
     print("Device:", device)
 
     # 2. Prepare BPE datasets
-    train_data, val_data, tokenizer = prepare_bpe_data()
+    train_data, _, tokenizer = prepare_bpe_data()
 
     assert tokenizer.vocab_size == vocab_size
 

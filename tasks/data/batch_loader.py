@@ -1,4 +1,5 @@
-import torch 
+import torch
+
 
 def get_batch(
         data, 

@@ -1,4 +1,4 @@
-import torch 
+import torch
 
 from tasks.model.feed_forward import FeedForward
 

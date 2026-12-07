@@ -1,0 +1,151 @@
+{
+  "phase": "17.1",
+  "timestamp_utc": "2026-12-07T13:41:05.164902+00:00",
+  "gpu_environment": {
+    "python_version": "3.13.14",
+    "pytorch_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_build_version": "13.0",
+    "cudnn_version": 92400,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "total_vram_mib": 6140.5,
+    "free_vram_at_start_mib": 5073.0,
+    "param_devices": [
+      "cuda:0"
+    ],
+    "grad_devices": [
+      "cuda:0"
+    ],
+    "smoke_step_ms": 2666.5,
+    "smoke_weight_max_delta": 0.00030021,
+    "smoke_grad_stats": {
+      "updates": 1,
+      "effective_batch_size": 32,
+      "tokens_per_update": 2048,
+      "accumulation_steps": 4,
+      "non_finite_updates": 0,
+      "pct_clipped": 100.0,
+      "pre_clip_mean": 8.801173210144043,
+      "pre_clip_max": 8.801173210144043,
+      "post_clip_mean": 0.9999999403953552,
+      "post_clip_max": 0.9999999403953552
+    },
+    "peak_vram_allocated_mib": 55.01,
+    "peak_vram_reserved_mib": 78.0,
+    "smoke_checkpoint_reload_ok": true
+  },
+  "baseline_model_config": {
+    "architecture": "Decoder-only GPT",
+    "num_layers": 6,
+    "num_heads": 4,
+    "embedding_dim": 128,
+    "expansion_factor": 4,
+    "block_size": 64,
+    "dropout": 0.0,
+    "vocab_size": 569,
+    "num_merges": 500,
+    "tie_weights": true,
+    "unique_parameters": 1271481
+  },
+  "dataset_counts": {
+    "train_tokens": 570467,
+    "validation_tokens": 65721,
+    "train_targets": 570466,
+    "validation_targets": 65720
+  },
+  "existing_training_config": {
+    "batch_size": 2,
+    "block_size": 64,
+    "optimizer": "AdamW(lr=3e-4, betas=(0.9, 0.999), eps=1e-8, weight_decay=0.01)",
+    "scheduler": "None in v1.0 / Phase 14 constant; LambdaLR 5% warmup + cosine to 0.1x in Phase 13/14 cosine",
+    "max_grad_norm": 1.0
+  },
+  "evaluation_verification": {
+    "v1_0_gpu_sliding_window_ce": 3.572289764636598,
+    "v1_0_gpu_sliding_window_ppl": 35.59801096888594,
+    "v1_0_gpu_sliding_window_sec": 0.556,
+    "v1_0_cpu_reference_ce": 3.5722897559204845,
+    "gpu_vs_cpu_abs_diff": 8.716113608642218e-09,
+    "v1_0_fixed_subset_64win_ce": 3.532341957092285,
+    "v1_0_fixed_subset_targets": 4096,
+    "eval_rng_cpu_unchanged": true,
+    "eval_rng_cuda_unchanged": true,
+    "phase14_cand_gpu_sliding_window_ce": 3.3850828959974186,
+    "phase14_cand_gpu_sliding_window_ppl": 29.520439741022376,
+    "bigram_alpha0_1_val_ce": 3.267701
+  },
+  "protected_files": {
+    "v1_0_checkpoint": {
+      "path": "checkpoints/shakespeare_continuation/best_checkpoint.pt",
+      "bytes": 15357781,
+      "sha256": "ff8c75dfeac30b7d5a8fb108ecdef81fe71c086c072d995024389c23e7d390f7"
+    },
+    "v1_0_latest": {
+      "path": "checkpoints/shakespeare_continuation/latest_checkpoint.pt",
+      "bytes": 15358537,
+      "sha256": "d5523f430b2095f551d6477ab200bfff098460b8962747781b02ebeccfa8d8aa"
+    },
+    "phase14_candidate": {
+      "path": "experiments/phase13/candidate_runs/continuation-1500-constant-seed42/latest_checkpoint.pt",
+      "bytes": 15374868,
+      "sha256": "16914a1946c13904898b1185d7722902e5ab36b30eee8bf46f816d004edd71f8"
+    },
+    "raw_dataset": {
+      "path": "data/raw/tinyshakespeare.txt",
+      "bytes": 1115394,
+      "sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed"
+    },
+    "train_split": {
+      "path": "data/processed/train.txt",
+      "bytes": 1039379,
+      "sha256": "4733e860c36f77983e1d3e4ae65a390d9a5c9d5bc006cd6dc0db58067f8b88ce"
+    },
+    "validation_split": {
+      "path": "data/processed/validation.txt",
+      "bytes": 116015,
+      "sha256": "706890f58d0eba1e9b67cce09fb4a6189f2604adcf4f64bc27a0a56b8f1d40b6"
+    },
+    "bpe_tokenizer": {
+      "path": "data/tokenized/bpe_tokenizer.json",
+      "bytes": 41336,
+      "sha256": "189ea167a9a4b952c98c6a62f9f524a811c8fbd8fde24e23a0d22408ed071787"
+    },
+    "phase15_blind_comparisons": {
+      "path": "outputs/phase15/blind_evaluation_package/blind_comparisons.json",
+      "bytes": 15255,
+      "sha256": "e2121d373b87b345d4c8ab97ed16d99887f8ffd6597ac1f3e975910d35ca0b47"
+    },
+    "phase15_identity_key": {
+      "path": "outputs/phase15/blind_evaluation_package/identity_key.json",
+      "bytes": 2165,
+      "sha256": "8f9719dad6e7e6a1c1610d015a53435c96f7a1db81961bd61a1c44007d6be59a"
+    }
+  },
+  "cpu_environment": {
+    "python_version": "3.15.2",
+    "pytorch_version": "2.15.0+cpu",
+    "cuda_available": false
+  },
+  "training_script_paths": {
+    "trainer": "tasks/training/trainer.py",
+    "train_gpt": "tasks/training/train_gpt.py",
+    "continue_training": "tasks/training/continue_training.py",
+    "checkpoint": "tasks/training/checkpoint.py",
+    "reproducibility": "tasks/training/reproducibility.py",
+    "evaluate_full_dataset": "tasks/training/evaluate_full_dataset.py",
+    "run_phase13_experiment": "tasks/training/run_phase13_experiment.py",
+    "run_phase14_3": "tasks/training/run_phase14_3.py",
+    "evaluate_phase14": "tasks/training/evaluate_phase14.py",
+    "grad_diagnostics_17_1": "tasks/training/grad_diagnostics.py",
+    "reliable_eval_17_1": "tasks/training/reliable_eval.py"
+  },
+  "checkpoint_paths": {
+    "v1_0_best": "checkpoints/shakespeare_continuation/best_checkpoint.pt",
+    "v1_0_latest": "checkpoints/shakespeare_continuation/latest_checkpoint.pt",
+    "phase14_candidate_latest": "experiments/phase13/candidate_runs/continuation-1500-constant-seed42/latest_checkpoint.pt",
+    "phase14_candidate_best": "experiments/phase13/candidate_runs/continuation-1500-constant-seed42/best_checkpoint.pt",
+    "smoke_1000_best": "checkpoints/shakespeare_1000_step/best_checkpoint.pt",
+    "smoke_1000_latest": "checkpoints/shakespeare_1000_step/latest_checkpoint.pt",
+    "phase17_infra_smoke": "checkpoints/phase17/infrastructure_validation/infra_smoke_verify.pt"
+  }
+}

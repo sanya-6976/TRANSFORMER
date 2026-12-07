@@ -1,6 +1,6 @@
-from pathlib import Path 
+from pathlib import Path
 
-import torch 
+import torch
 
 from tasks.data.batch_loader import get_batch
 from tasks.tokenizer.bpe_tokenizer import BPETokenizer
@@ -63,21 +63,23 @@ def prepare_bpe_data(
                 f"Invalid token ID found in {name} data"
             )
 
-    # 7. Verify that both datasets can produce batches.
+    # 7. Verify that both datasets can produce batches without disturbing
+    # global RNG state.
     test_batch_size = 4
     test_block_size = 64
 
-    train_x, train_y = get_batch(
-        train_data,
-        test_batch_size,
-        test_block_size
-    )
+    with torch.random.fork_rng(devices=[], enabled=True):
+        train_x, train_y = get_batch(
+            train_data,
+            test_batch_size,
+            test_block_size
+        )
 
-    val_x, val_y = get_batch(
-        val_data,
-        test_batch_size,
-        test_block_size
-    )
+        val_x, val_y = get_batch(
+            val_data,
+            test_batch_size,
+            test_block_size
+        )
 
     assert train_x.shape == (4, 64)
     assert train_y.shape == (4, 64)

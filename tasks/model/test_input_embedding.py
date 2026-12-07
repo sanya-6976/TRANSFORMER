@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.input_embedding import InputEmbedding
 
-
 # Configuration
 vocab_size = 100
 max_seq_len = 64

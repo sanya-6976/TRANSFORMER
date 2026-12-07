@@ -1,10 +1,7 @@
 
 import torch
 
-from tasks.model.scaled_dot_product_attention import (
-    ScaledDotProductAttention
-)
-
+from tasks.model.scaled_dot_product_attention import ScaledDotProductAttention
 
 # Define Query
 Q = torch.tensor([

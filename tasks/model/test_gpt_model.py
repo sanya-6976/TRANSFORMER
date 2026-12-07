@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.gpt_model import GPTModel
 
-
 torch.manual_seed(42)
 
 

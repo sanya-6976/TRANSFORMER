@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.gpt_model import GPTModel
 
-
 # ==================================================
 # 1. CREATE GPT MODEL
 # ==================================================

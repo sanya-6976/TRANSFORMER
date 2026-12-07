@@ -1,0 +1,31 @@
+comparison_id,strategy,seed,anonymous_preference,resolved_preference,quality,reason,evaluation_status
+BLIND-001,greedy,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-002,greedy,123,Tie,Tie,Poor,Both outputs are repetitive and incoherent.,COMPLETED
+BLIND-003,temperature,42,B,v1.0,Average,No additional reason provided,COMPLETED
+BLIND-004,temperature,123,B,v1.0,Average,No additional reason provided,COMPLETED
+BLIND-005,top_k,42,A,v1.0,Poor,No additional reason provided,COMPLETED
+BLIND-006,top_k,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-007,top_p,42,B,v1.0,Poor,No additional reason provided,COMPLETED
+BLIND-008,top_p,123,A,v1.0,Poor,No additional reason provided,COMPLETED
+BLIND-009,combined,42,A,Phase 14 candidate,Poor,No additional reason provided,COMPLETED
+BLIND-010,combined,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-011,greedy,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-012,greedy,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-013,temperature,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-014,temperature,123,A,Phase 14 candidate,Poor,No additional reason provided,COMPLETED
+BLIND-015,top_k,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-016,top_k,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-017,top_p,42,A,v1.0,Poor,No additional reason provided,COMPLETED
+BLIND-018,top_p,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-019,combined,42,A,Phase 14 candidate,Poor,No additional reason provided,COMPLETED
+BLIND-020,combined,123,B,v1.0,Poor,No additional reason provided,COMPLETED
+BLIND-021,greedy,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-022,greedy,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-023,temperature,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-024,temperature,123,A,v1.0,Average,No additional reason provided,COMPLETED
+BLIND-025,top_k,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-026,top_k,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-027,top_p,42,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-028,top_p,123,Tie,Tie,Poor,No additional reason provided,COMPLETED
+BLIND-029,combined,42,A,v1.0,Poor,No additional reason provided,COMPLETED
+BLIND-030,combined,123,Tie,Tie,Poor,No additional reason provided,COMPLETED

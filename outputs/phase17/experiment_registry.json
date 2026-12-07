@@ -1,0 +1,788 @@
+{
+  "phase": "17.4.1",
+  "created_date_utc": "2026-12-07",
+  "status": "RUNNER_IMPLEMENTED_AWAITING_TRAINING_APPROVAL",
+  "runner_module": "tasks.training.run_phase17_experiment",
+  "preferred_python_env": ".venv-gpu",
+  "hardware_safety": {
+    "policy_name": "Phase 17 Laptop Health and Thermal Safety Policy",
+    "start_micro_batch_size": 8,
+    "targets": {
+      "vram_pct_below": 80.0,
+      "ram_pct_below": 75.0,
+      "gpu_temp_c_below": 80.0,
+      "cpu_temp_c_below": 85.0,
+      "disk_free_gib_min": 20.0
+    },
+    "stop_conditions": {
+      "gpu_temp_c_stop": 85.0,
+      "cpu_temp_c_stop": 90.0,
+      "ram_pct_stop": 90.0,
+      "vram_pct_stop": 90.0,
+      "disk_free_gib_stop": 10.0,
+      "stop_on_thermal_throttle": true,
+      "stop_on_cuda_oom": true,
+      "stop_on_monitoring_unavailable": true
+    }
+  },
+  "baseline_references": {
+    "v1_0_val_ce": 3.57229,
+    "v1_0_val_ppl": 35.598,
+    "v1_0_content_ce": 5.002,
+    "v1_0_content_ppl": 148.7,
+    "v1_0_content_top1_acc": 0.0292,
+    "phase14_cand_val_ce": 3.385083,
+    "phase14_cand_val_ppl": 29.5204,
+    "phase14_cand_content_ce": 4.763,
+    "phase14_cand_content_ppl": 117.1,
+    "phase14_cand_content_top1_acc": 0.041,
+    "smoothed_bigram_alpha0_1_val_ce": 3.267701,
+    "smoothed_bigram_alpha0_1_val_ppl": 26.2509
+  },
+  "dataset_specification": {
+    "train_path": "data/processed/train.txt",
+    "validation_path": "data/processed/validation.txt",
+    "validation_split_type": "chronological_10_percent_not_independent_test_set",
+    "tokenizer_path": "data/tokenized/bpe_tokenizer.json",
+    "train_tokens": 570467,
+    "train_next_token_targets": 570466,
+    "validation_tokens": 65721,
+    "validation_next_token_targets": 65720,
+    "block_size": 64,
+    "valid_train_start_positions": 570403,
+    "dataloader": "tasks.data.batch_loader.get_batch (uniform random with replacement; zero dropped final batches)"
+  },
+  "tracked_evaluation_metrics": [
+    "val_cross_entropy",
+    "val_perplexity",
+    "content_cross_entropy",
+    "content_perplexity",
+    "content_top1_accuracy",
+    "whitespace_top1_accuracy",
+    "grad_clip_frequency_pct",
+    "throughput_tokens_per_sec"
+  ],
+  "experiments": [
+    {
+      "experiment_id": "P17-PILOT-B32-CONST3E4",
+      "stage": "17.4_gpu_pilot",
+      "purpose": "Baseline GPU pilot at B=32 with constant LR 3e-4 to measure RTX 4050 VRAM/throughput (micro=8x4 and single-pass check) and confirm multi-fold optimization improvement over v1.0.",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 32,
+      "micro_batch_size": 8,
+      "accumulation_steps": 4,
+      "fallback_micro_batch_size": 8,
+      "fallback_accumulation_steps": 4,
+      "tokens_per_update": 2048,
+      "max_updates": 560,
+      "total_training_tokens": 1146880,
+      "epoch_target": 2.0,
+      "exact_epochs_equivalent": 2.0104,
+      "learning_rate": 0.0003,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "constant",
+        "min_lr": 0.0003,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "preserve_optimizer_and_update_counter"
+      },
+      "warmup": {
+        "fraction": 0.0,
+        "updates": 0,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 140,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 5,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/pilot/P17-PILOT-B32-CONST3E4",
+      "checkpoint_dir": "checkpoints/phase17/pilot/P17-PILOT-B32-CONST3E4",
+      "acceptance_criteria": [
+        "CUDA parameters, tensors, and gradients verified on cuda:0.",
+        "Zero non-finite losses or gradients.",
+        "Measure exact peak VRAM allocated/reserved and tokens/sec.",
+        "Full validation CE strictly improves below step-0 random loss and beats baseline v1.0 trajectories at equivalent token budgets."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-PILOT-B32-CONST3E4"
+    },
+    {
+      "experiment_id": "P17-PILOT-B32-COS3E4",
+      "stage": "17.4_gpu_pilot",
+      "purpose": "Test single-cycle 5% warmup + cosine decay at peak LR 3e-4 on B=32 over 2 epochs against constant 3e-4 pilot.",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 32,
+      "micro_batch_size": 8,
+      "accumulation_steps": 4,
+      "tokens_per_update": 2048,
+      "max_updates": 560,
+      "total_training_tokens": 1146880,
+      "epoch_target": 2.0,
+      "exact_epochs_equivalent": 2.0104,
+      "learning_rate": 0.0003,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 532,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 28,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 140,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 5,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/pilot/P17-PILOT-B32-COS3E4",
+      "checkpoint_dir": "checkpoints/phase17/pilot/P17-PILOT-B32-COS3E4",
+      "acceptance_criteria": [
+        "Compare convergence vs P17-PILOT-B32-CONST3E4 at exact 1.147M tokens.",
+        "Confirm smooth LR transition and zero non-finite gradients."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-PILOT-B32-COS3E4"
+    },
+    {
+      "experiment_id": "P17-PILOT-B32-COS6E4",
+      "stage": "17.4_gpu_pilot",
+      "purpose": "Test higher 6e-4 peak LR with 5% warmup + cosine decay at B=32 (16x larger batch than v1.0 B=2) to evaluate faster multi-epoch convergence.",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 32,
+      "micro_batch_size": 8,
+      "accumulation_steps": 4,
+      "tokens_per_update": 2048,
+      "max_updates": 560,
+      "total_training_tokens": 1146880,
+      "epoch_target": 2.0,
+      "exact_epochs_equivalent": 2.0104,
+      "learning_rate": 0.0006,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00006,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 532,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 28,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 140,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 5,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/pilot/P17-PILOT-B32-COS6E4",
+      "checkpoint_dir": "checkpoints/phase17/pilot/P17-PILOT-B32-COS6E4",
+      "acceptance_criteria": [
+        "Verify stability of 6e-4 peak LR (non_finite_updates == 0, controlled pre-clip grad norms).",
+        "Select optimal pilot LR/schedule rule for Phase 17.5 extended B32 vs B64 runs."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-PILOT-B32-COS6E4"
+    },
+    {
+      "experiment_id": "P17-PILOT-B64-CHECK",
+      "stage": "17.4_gpu_pilot",
+      "purpose": "Verify RTX 4050 VRAM headroom and throughput at effective batch B=64 (2 epochs = 1,146,880 tokens matching B32 pilots) using micro=16 x accum=4 (and benchmarking micro=32/64 safely).",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 64,
+      "micro_batch_size": 8,
+      "accumulation_steps": 8,
+      "fallback_micro_batch_size": 8,
+      "fallback_accumulation_steps": 8,
+      "tokens_per_update": 4096,
+      "max_updates": 280,
+      "total_training_tokens": 1146880,
+      "epoch_target": 2.0,
+      "exact_epochs_equivalent": 2.0104,
+      "learning_rate": 0.0003,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 266,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 14,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 70,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 5,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/pilot/P17-PILOT-B64-CHECK",
+      "checkpoint_dir": "checkpoints/phase17/pilot/P17-PILOT-B64-CHECK",
+      "acceptance_criteria": [
+        "Record exact peak VRAM allocated/reserved and tokens/sec at micro=16 (and probe micro=32/64 in VRAM safety check).",
+        "Verify clip_and_measure executes once per 4-micro-step update."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-PILOT-B64-CHECK"
+    },
+    {
+      "experiment_id": "P17-B32",
+      "stage": "17.5_controlled_comparison",
+      "purpose": "Controlled extended training at effective batch size 32 over 20 epochs (11,411,456 target tokens), isolating effective batch size vs P17-B64 at identical token exposure.",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 32,
+      "micro_batch_size": 8,
+      "accumulation_steps": 4,
+      "fallback_micro_batch_size": 8,
+      "fallback_accumulation_steps": 4,
+      "tokens_per_update": 2048,
+      "max_updates": 5572,
+      "total_training_tokens": 11411456,
+      "epoch_target": 20,
+      "exact_epochs_equivalent": 20.0037,
+      "stage_checkpoints_updates": {
+        "15_epochs": 4180,
+        "20_epochs": 5572
+      },
+      "learning_rate": 0.0003,
+      "lr_pilot_selection_note": "Default 3e-4 peak LR matched identically with P17-B64; override only if 17.4 pilot empirically justifies 6e-4 and apply symmetrically.",
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 5293,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 279,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 140,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 41,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/batch32/P17-B32",
+      "checkpoint_dir": "checkpoints/phase17/batch32/P17-B32",
+      "acceptance_criteria": [
+        "Beat smoothed bigram baseline validation CE (3.267701).",
+        "Improve non-whitespace content CE/PPL and content top-1 accuracy substantially over v1.0 (5.002 / 148.7 / 2.92%) and Phase 14 cand (4.763 / 117.1 / 4.10%).",
+        "Compare strictly against P17-B64 at equal 8.56M (15 ep) and 11.41M (20 ep) token milestones."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-B32"
+    },
+    {
+      "experiment_id": "P17-B64",
+      "stage": "17.5_controlled_comparison",
+      "purpose": "Controlled extended training at effective batch size 64 over 20 epochs (exact same 11,411,456 target tokens as P17-B32) to evaluate gradient smoothing and convergence per token.",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 64,
+      "micro_batch_size": 8,
+      "accumulation_steps": 8,
+      "fallback_micro_batch_size": 8,
+      "fallback_accumulation_steps": 8,
+      "tokens_per_update": 4096,
+      "max_updates": 2786,
+      "total_training_tokens": 11411456,
+      "epoch_target": 20,
+      "exact_epochs_equivalent": 20.0037,
+      "stage_checkpoints_updates": {
+        "15_epochs": 2090,
+        "20_epochs": 2786
+      },
+      "learning_rate": 0.0003,
+      "lr_pilot_selection_note": "Held identical to P17-B32 (3e-4, or matched pilot peak LR) so effective batch size is the single changed variable.",
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 2647,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 139,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 70,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 41,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/batch64/P17-B64",
+      "checkpoint_dir": "checkpoints/phase17/batch64/P17-B64",
+      "acceptance_criteria": [
+        "Beat smoothed bigram baseline validation CE (3.267701).",
+        "Compare strictly against P17-B32 at identical 286,720-token milestones up to 11,411,456 tokens.",
+        "Measure actual clipping rate (norm > 1.0), clip invocation count, and pre/post-clip norms vs B32 and Phase 16 post-hoc B=2 snapshot probes (historical B=2 per-step norms were unrecorded)."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-B64"
+    },
+    {
+      "experiment_id": "P17-EXT-25EP",
+      "stage": "17.5_optional_extension",
+      "purpose": "Conditional 25-epoch extension (14,262,272 target tokens) applied to the winning batch size (B64/B32) only if validation CE is still actively declining at 20 epochs.",
+      "initialization": "resume_or_full_25ep_winning_config",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 64,
+      "micro_batch_size": 8,
+      "accumulation_steps": 8,
+      "tokens_per_update": 4096,
+      "max_updates": 3482,
+      "total_training_tokens": 14262272,
+      "epoch_target": 25,
+      "exact_epochs_equivalent": 25.0011,
+      "learning_rate": 0.0003,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 3308,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "fresh_25ep_cosine_horizon_or_restored_state_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 174,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 70,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 51,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/extended_training/P17-EXT-25EP",
+      "checkpoint_dir": "checkpoints/phase17/extended_training/P17-EXT-25EP",
+      "acceptance_criteria": [
+        "Execute only if 20-epoch full validation curve shows clear downward slope without val-loss uptick.",
+        "Stop if validation CE rises consistently over 3 consecutive full-val intervals (overfitting guard)."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-EXT-25EP"
+    },
+    {
+      "experiment_id": "P17-MULTI-SEED43",
+      "stage": "17.5_multiseed_confirmation",
+      "purpose": "Multi-seed reproducibility confirmation (seed 43; paired with primary seed 42 and seed 44) on the winning configuration.",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 64,
+      "micro_batch_size": 8,
+      "accumulation_steps": 8,
+      "tokens_per_update": 4096,
+      "max_updates": 2786,
+      "total_training_tokens": 11411456,
+      "epoch_target": 20,
+      "exact_epochs_equivalent": 20.0037,
+      "learning_rate": 0.0003,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 2647,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 139,
+        "restart_on_resume": false
+      },
+      "seed": 43,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 70,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 41,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/extended_training/P17-MULTI-SEED43",
+      "checkpoint_dir": "checkpoints/phase17/extended_training/P17-MULTI-SEED43",
+      "acceptance_criteria": [
+        "Beat bigram baseline (3.267701) consistently across seeds 42, 43, 44.",
+        "Measure cross-seed stddev and range of full-val CE and content CE."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-MULTI-SEED43"
+    },
+    {
+      "experiment_id": "P17-MULTI-SEED44",
+      "stage": "17.5_multiseed_confirmation",
+      "purpose": "Multi-seed reproducibility confirmation (seed 44; paired with primary seed 42 and seed 43) on the winning configuration.",
+      "initialization": "fresh_random_init",
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.0,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 64,
+      "micro_batch_size": 8,
+      "accumulation_steps": 8,
+      "tokens_per_update": 4096,
+      "max_updates": 2786,
+      "total_training_tokens": 11411456,
+      "epoch_target": 20,
+      "exact_epochs_equivalent": 20.0037,
+      "learning_rate": 0.0003,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 2647,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 139,
+        "restart_on_resume": false
+      },
+      "seed": 44,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 70,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 41,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/extended_training/P17-MULTI-SEED44",
+      "checkpoint_dir": "checkpoints/phase17/extended_training/P17-MULTI-SEED44",
+      "acceptance_criteria": [
+        "Beat bigram baseline (3.267701) consistently across seeds 42, 43, 44.",
+        "Measure cross-seed stddev and range of full-val CE and content CE."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-MULTI-SEED44"
+    },
+    {
+      "experiment_id": "P17-DO01",
+      "stage": "17.6_separate_regularization_ablation",
+      "purpose": "Separate regularization ablation enabling dropout=0.1 ONLY after baseline dropout=0.0 B32/B64 comparison finishes, to test whether dropout lowers minimum val CE in multi-epoch training.",
+      "initialization": "fresh_random_init",
+      "separate_ablation_flag": true,
+      "architecture": {
+        "model": "GPTModel",
+        "num_layers": 6,
+        "num_heads": 4,
+        "embedding_dim": 128,
+        "expansion_factor": 4,
+        "block_size": 64,
+        "dropout": 0.1,
+        "vocab_size": 569,
+        "num_merges": 500,
+        "tie_weights": true,
+        "unique_parameters": 1271481
+      },
+      "effective_batch_size": 64,
+      "micro_batch_size": 8,
+      "accumulation_steps": 8,
+      "tokens_per_update": 4096,
+      "max_updates": 2786,
+      "total_training_tokens": 11411456,
+      "epoch_target": 20,
+      "exact_epochs_equivalent": 20.0037,
+      "learning_rate": 0.0003,
+      "optimizer": {
+        "type": "AdamW",
+        "betas": [0.9, 0.999],
+        "eps": 1e-8,
+        "param_groups": "single_group_baseline"
+      },
+      "weight_decay": 0.01,
+      "max_grad_norm": 1.0,
+      "clip_timing": "once_per_optimizer_update_after_accumulation_before_step",
+      "scheduler": {
+        "type": "cosine_with_linear_warmup",
+        "min_lr": 0.00003,
+        "min_lr_ratio": 0.1,
+        "decay_updates": 2647,
+        "step_frequency": "per_optimizer_update",
+        "resume_behavior": "restore_scheduler_state_dict_no_warmup_restart"
+      },
+      "warmup": {
+        "fraction": 0.05,
+        "updates": 139,
+        "restart_on_resume": false
+      },
+      "seed": 42,
+      "deterministic": true,
+      "evaluation": {
+        "method": "evaluate_sliding_window",
+        "stride": 32,
+        "eval_batch_size": 256,
+        "full_val_interval_updates": 70,
+        "full_val_interval_tokens": 286720,
+        "expected_eval_events": 41,
+        "best_checkpoint_criterion": "lowest_full_validation_ce",
+        "save_latest_every_full_val": true,
+        "isolate_rng": true
+      },
+      "output_dir": "outputs/phase17/final_candidates/P17-DO01",
+      "checkpoint_dir": "checkpoints/phase17/final_candidates/P17-DO01",
+      "acceptance_criteria": [
+        "Execute separately from primary P17-B32 vs P17-B64 comparison.",
+        "Evaluate whether dropout=0.1 achieves lower minimum full-validation CE and smaller val-train gap than dropout=0.0."
+      ],
+      "command": ".\\.venv-gpu\\Scripts\\python.exe -m tasks.training.run_phase17_experiment --experiment-id P17-DO01"
+    }
+  ]
+}

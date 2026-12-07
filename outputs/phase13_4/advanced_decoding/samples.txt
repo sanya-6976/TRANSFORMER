@@ -1,0 +1,1094 @@
+Phase 13.4 validation excerpts and generated continuations
+Reference overlap is lexical only, not a semantic-quality score.
+
+SETTING: greedy_control | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "greedy_control", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "greedy", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ENENENENENENENENENENENEN\n\n\nA I I I I I I I I the the the the'
+METRICS: {"distinct_trigrams": 12, "generated_token_count": 40, "newline_ratio": 0.05, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.6842105263157895, "total_trigrams": 38, "unique_token_count": 6, "unique_token_ratio": 0.15}
+
+SETTING: greedy_control | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "greedy_control", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "greedy", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ENENENENENENENENENENENEN\n\n\nA I I I I I I I I the the the the'
+METRICS: {"distinct_trigrams": 12, "generated_token_count": 40, "newline_ratio": 0.05, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.6842105263157895, "total_trigrams": 38, "unique_token_count": 6, "unique_token_ratio": 0.15}
+
+SETTING: greedy_control | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "greedy_control", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "greedy", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' the the the the the the the the the the the the the the the the the the the the'
+METRICS: {"distinct_trigrams": 2, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.9473684210526316, "total_trigrams": 38, "unique_token_count": 2, "unique_token_ratio": 0.05}
+
+SETTING: greedy_control | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "greedy_control", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "greedy", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' the the the the the the the the the the the the the the the the the the the the'
+METRICS: {"distinct_trigrams": 2, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.9473684210526316, "total_trigrams": 38, "unique_token_count": 2, "unique_token_ratio": 0.05}
+
+SETTING: greedy_control | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "greedy_control", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "greedy", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' the the the the the the the the the the the the the the the the the the the the'
+METRICS: {"distinct_trigrams": 2, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.175, "repeated_trigram_ratio": 0.9473684210526316, "total_trigrams": 38, "unique_token_count": 2, "unique_token_ratio": 0.05}
+
+SETTING: greedy_control | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "greedy_control", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "greedy", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' the the the the the the the the the the the the the the the the the the the the'
+METRICS: {"distinct_trigrams": 2, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.175, "repeated_trigram_ratio": 0.9473684210526316, "total_trigrams": 38, "unique_token_count": 2, "unique_token_ratio": 0.05}
+
+SETTING: temperature_0.6 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.6", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.6, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'I CERMIMIUS:\nWith be with have to for s of and the he won and to c'
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.015151515151515152, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 21, "unique_token_ratio": 0.525}
+
+SETTING: temperature_0.6 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.6", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.6, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\nD: that I to hat is of that it that I the his Am and but that '
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 20, "unique_token_ratio": 0.5}
+
+SETTING: temperature_0.6 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.6", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.6, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr and were do not you so of my pall won.\n\nNen '
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.030303030303030304, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.45, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 21, "unique_token_ratio": 0.525}
+
+SETTING: temperature_0.6 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.6", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.6, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' but to not him I brother the is of not it bothist way Am and but that '
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 21, "unique_token_ratio": 0.525}
+
+SETTING: temperature_0.6 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.6", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.6, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' and and that and agr and the doth for\nAnd of s the he won and to c'
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.014925373134328358, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 19, "unique_token_ratio": 0.475}
+
+SETTING: temperature_0.6 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.6", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.6, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nFor the him the brother the is of that it bot procway Am and but that '
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.0136986301369863, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 21, "unique_token_ratio": 0.525}
+
+SETTING: temperature_0.8 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.8", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the w grllow with have I for kings of my pall wonvays some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: temperature_0.8 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.8", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him IA:\nYou wois of that it bothist way Amble Sent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.25, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: temperature_0.8 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.8", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agrllow with have to for sar.\n\n\nBUOTDIir s some '
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.045454545454545456, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.425, "reference_unigram_f1": 0.55, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 23, "unique_token_ratio": 0.575}
+
+SETTING: temperature_0.8 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.8", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' but her not him then brother, wois of that it bothiprolt his A?\nMSULZELA'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0136986301369863, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: temperature_0.8 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.8", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or the\nIf the w grllow with have to for sar of my pall wonices some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 23, "unique_token_ratio": 0.575}
+
+SETTING: temperature_0.8 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_0.8", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nFor not him then brother, wois of that it bothist way Amble Sent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.0136986301369863, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: temperature_1.0 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.0", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the w grllow with have I for kings of my pall wonvils some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: temperature_1.0 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.0", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nYou woisdet that it both, prolt his A?\nMSent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.027777777777777776, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.25, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: temperature_1.0 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.0", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agrllowless were doth for kings of my pall whiir--s some '
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 23, "unique_token_ratio": 0.575}
+
+SETTING: temperature_1.0 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.0", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurge I or:\nEldisdet that it both, prolt his A?\nMSent that "
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.030303030303030304, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: temperature_1.0 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.0", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w grllow with have to for sar.\n\n\nBUOTDYir s some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.06349206349206349, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.275, "reference_unigram_f1": 0.45, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: temperature_1.0 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.0", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor st him then: hatwoisdet that it both, prolt his A?\nMSent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.02857142857142857, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: temperature_1.2 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.2", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.2, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ranst and that IUS:\nWith llowless were doth for kings of my them.\nDnessir--s someout'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.023809523809523808, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: temperature_1.2 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.2", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.2, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY herly him then::\nEwoisdet ight? boarihiproday his A?\nMSent that '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.029411764705882353, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: temperature_1.2 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.2", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.2, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: 's, king--me, the wagrllowless were doth for\nifar of my them.\nDXir--s someout'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.02631578947368421, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.425, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: temperature_1.2 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.2", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.2, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurge Iself: chixwoisdetlord, with boity\nI and his A? nedeent that "
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.013513513513513514, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.375, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: temperature_1.2 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.2", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.2, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w grllowless were doth for kings of my pallive thinkman--s someout'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0125, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 28, "unique_token_ratio": 0.7}
+
+SETTING: temperature_1.2 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "temperature_1.2", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 1.2, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: "ous\nFor st him thenor: which isdet's with boarihiprodayation\nI gentlebley but that "
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.024096385542168676, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: top_k_5 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_5", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 5, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ERD:\nMI I the you to the the to you to of you to and and and to I'
+METRICS: {"distinct_trigrams": 25, "generated_token_count": 40, "newline_ratio": 0.015384615384615385, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.3421052631578947, "total_trigrams": 38, "unique_token_count": 12, "unique_token_ratio": 0.3}
+
+SETTING: top_k_5 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_5", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 5, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\n\nSen to I of I you of and to I I the of to the and of the'
+METRICS: {"distinct_trigrams": 27, "generated_token_count": 40, "newline_ratio": 0.031746031746031744, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.2894736842105263, "total_trigrams": 38, "unique_token_count": 12, "unique_token_ratio": 0.3}
+
+SETTING: top_k_5 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_5", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 5, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and I and and and and the the to the to of and to and and and to\nI'
+METRICS: {"distinct_trigrams": 18, "generated_token_count": 40, "newline_ratio": 0.014084507042253521, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.5263157894736843, "total_trigrams": 38, "unique_token_count": 7, "unique_token_ratio": 0.175}
+
+SETTING: top_k_5 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_5", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 5, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s the the of the to s of the and the the and of I the I and the I "
+METRICS: {"distinct_trigrams": 20, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.4736842105263158, "total_trigrams": 38, "unique_token_count": 8, "unique_token_ratio": 0.2}
+
+SETTING: top_k_5 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_5", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 5, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' and and of and and and and the the to\nAndss of and to and and and to and'
+METRICS: {"distinct_trigrams": 18, "generated_token_count": 40, "newline_ratio": 0.0136986301369863, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.5263157894736843, "total_trigrams": 38, "unique_token_count": 8, "unique_token_ratio": 0.2}
+
+SETTING: top_k_5 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_5", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 5, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nAnd the and the and the the of and to and of and of to the and of the'
+METRICS: {"distinct_trigrams": 19, "generated_token_count": 40, "newline_ratio": 0.013888888888888888, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.5, "total_trigrams": 38, "unique_token_count": 8, "unique_token_ratio": 0.2}
+
+SETTING: top_k_10 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 10, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERD: the not be of be I betss of my to and and ands bet'
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 18, "unique_token_ratio": 0.45}
+
+SETTING: top_k_10 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 10, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\nH:\nH I to s of not and the I and of I the I and my you '
+METRICS: {"distinct_trigrams": 29, "generated_token_count": 40, "newline_ratio": 0.03278688524590164, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.23684210526315785, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: top_k_10 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 10, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and I and myfore be of be to betss of my to and and ands bet'
+METRICS: {"distinct_trigrams": 28, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.26315789473684215, "total_trigrams": 38, "unique_token_count": 10, "unique_token_ratio": 0.25}
+
+SETTING: top_k_10 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 10, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s the the of I to s of a and the I and in I the I and my you "
+METRICS: {"distinct_trigrams": 27, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.2894736842105263, "total_trigrams": 38, "unique_token_count": 12, "unique_token_ratio": 0.3}
+
+SETTING: top_k_10 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 10, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nSor of and a be and the the to bess of my to and and ands bet'
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.015625, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 13, "unique_token_ratio": 0.325}
+
+SETTING: top_k_10 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 10, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nHarice I to s of a and the the and in I the I and my I '
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.017241379310344827, "reference_bigram_f1": 0.1794871794871795, "reference_lcs_ratio": 0.25, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: top_k_20 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_20", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERDO:\nH: you and the for not youss of my to and and ands bet'
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.015384615384615385, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: top_k_20 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_20", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\nD:\nKING I to s he not and with he and w wall a the not beener'
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.029850746268656716, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 21, "unique_token_ratio": 0.525}
+
+SETTING: top_k_20 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_20", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr and the forth for s\nAs in the hen and and to c'
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.375, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 17, "unique_token_ratio": 0.425}
+
+SETTING: top_k_20 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_20", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s have with that I to s he not and with heonicious wall a?\nMTTRDA"
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.015151515151515152, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.5, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_k_20 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_20", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCl of and agr and the forth for ss of my to and and ands bet'
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.015873015873015872, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 18, "unique_token_ratio": 0.45}
+
+SETTING: top_k_20 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_20", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not and I and a is of not to I I\nOAtur I and is is '
+METRICS: {"distinct_trigrams": 30, "generated_token_count": 40, "newline_ratio": 0.03389830508474576, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.21052631578947367, "total_trigrams": 38, "unique_token_count": 16, "unique_token_ratio": 0.4}
+
+SETTING: top_k_40 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_40", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 40, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERDO:\nRORE:\nI with have I for s of sened he wonices but '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.03278688524590164, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: top_k_40 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_40", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 40, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY to not him IA:\nYou he not and with darizious his but?\nMOLS:\nDA'
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.045454545454545456, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: top_k_40 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_40", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 40, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr and the doth for s\nFLereened he wonices bet'
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.015384615384615385, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: top_k_40 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_40", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 40, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s do we that I to s thy not and with donicious way but?\nMTULV:\n"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.03125, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.5, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: top_k_40 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_40", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 40, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nClugh and agr and the as not youss of my pall wonices bet'
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.016666666666666666, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: top_k_40 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_k_40", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_k", "temperature": 1.0, "top_k": 40, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor st him I and achal of that it that I\nOAcur moniever that '
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.03076923076923077, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: top_p_0.70 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.70", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.7}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERDO:\nRORHr non have I for king no sened he wonices her '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.01639344262295082, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 28, "unique_token_ratio": 0.7}
+
+SETTING: top_p_0.70 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.70", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.7}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY to not him then and a is of that it boen our way but the not been;'
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: top_p_0.70 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.70", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.7}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr nonter doth for kings of my pall whivay to\nBut'
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.425, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.70 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.70", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.7}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' but her not him then and achal of that it boen our way but the not beener'
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 21, "unique_token_ratio": 0.525}
+
+SETTING: top_p_0.70 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.70", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.7}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCriugh and agr non have to for ss of my pall wonices her '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.016666666666666666, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.70 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.70", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.7}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor st him I and a is of that it boen our way but the not beener'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: top_p_0.80 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.8}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERDO:\nRORE:\nI with have I for kings of my pall wonices some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.03076923076923077, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.25, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: top_p_0.80 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.8}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nYou thy det that it both, prolt his but the Sent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.013157894736842105, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: top_p_0.80 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.8}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr nonter doth for kings of my pall whivays such '
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 23, "unique_token_ratio": 0.575}
+
+SETTING: top_p_0.80 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.8}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurge I to hatchis of that it both,\nWith way but the Sent that "
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014285714285714285, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.80 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.8}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w gr nonter doth for ss of my pall wonices en '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.016666666666666666, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: top_p_0.80 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.8}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor st him then: hatchal of that it boen prodeway but the Sent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.013888888888888888, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: top_p_0.90 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--thy the w gr nonter doth for kings of my pall wonvils some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.90 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nYou thy det that it both, prolt his Aow and but that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.013333333333333334, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: top_p_0.90 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr nonter doth for kings of my pall whiir s some '
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: top_p_0.90 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurge I or:\nEld det that it both, prolt his Aow and but that "
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.90 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w gr nonter doth for sar of my pall wonvils some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.015873015873015872, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.90 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor st him then: hatchis of that it boen prodeway Am and but that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014285714285714285, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: top_p_0.95 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.95}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the w gr nonter doth for kings of my pall wonvils some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.95 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.95}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nYou thy det that it both, prolt his Aow and but that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.013333333333333334, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: top_p_0.95 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.95}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr nonter doth for kings of my pall whiir s someout'
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 23, "unique_token_ratio": 0.575}
+
+SETTING: top_p_0.95 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.95}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurge I or:\nEldisdet that it both, prolt his Aow and but that "
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014492753623188406, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: top_p_0.95 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.95}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w gr nonter doth for sar of my pall wonvils some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.015873015873015872, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: top_p_0.95 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "top_p_0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.95}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor st him then: hatwoisdet that it both, prolt his Am and but that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.013888888888888888, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: combined_t0.7_k10_p0.80 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.7_k10_p0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.7, "top_k": 10, "top_p": 0.8}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'I CERMIMIENIUS:\nAnd and the the to you s of and to and and and to I'
+METRICS: {"distinct_trigrams": 29, "generated_token_count": 40, "newline_ratio": 0.014925373134328358, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.23684210526315785, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_t0.7_k10_p0.80 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.7_k10_p0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.7, "top_k": 10, "top_p": 0.8}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\n\nS of I to you of you and the I and of I the I and my you '
+METRICS: {"distinct_trigrams": 25, "generated_token_count": 40, "newline_ratio": 0.03125, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.3421052631578947, "total_trigrams": 38, "unique_token_count": 12, "unique_token_ratio": 0.3}
+
+SETTING: combined_t0.7_k10_p0.80 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.7_k10_p0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.7, "top_k": 10, "top_p": 0.8}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and I and the you and the the to you s of my to and and and to I'
+METRICS: {"distinct_trigrams": 24, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.368421052631579, "total_trigrams": 38, "unique_token_count": 9, "unique_token_ratio": 0.225}
+
+SETTING: combined_t0.7_k10_p0.80 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.7_k10_p0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.7, "top_k": 10, "top_p": 0.8}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and to the to I and the you of the to I I the of to the and be you'
+METRICS: {"distinct_trigrams": 23, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.39473684210526316, "total_trigrams": 38, "unique_token_count": 8, "unique_token_ratio": 0.2}
+
+SETTING: combined_t0.7_k10_p0.80 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.7_k10_p0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.7, "top_k": 10, "top_p": 0.8}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' and and of and a and and the the to the s of and to and and and to I'
+METRICS: {"distinct_trigrams": 20, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.4736842105263158, "total_trigrams": 38, "unique_token_count": 8, "unique_token_ratio": 0.2}
+
+SETTING: combined_t0.7_k10_p0.80 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.7_k10_p0.80", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.7, "top_k": 10, "top_p": 0.8}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nAnd the to the and the the of and to and of the of a the and to the'
+METRICS: {"distinct_trigrams": 22, "generated_token_count": 40, "newline_ratio": 0.014285714285714285, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.42105263157894735, "total_trigrams": 38, "unique_token_count": 9, "unique_token_ratio": 0.225}
+
+SETTING: combined_t0.8_k20_p0.90 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERD:\nHAl be with have I be s of and the he of of s bet'
+METRICS: {"distinct_trigrams": 34, "generated_token_count": 40, "newline_ratio": 0.01694915254237288, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.10526315789473684, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: combined_t0.8_k20_p0.90 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\nD:\nKING I to s he not and with he and of with the I and is you '
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.028985507246376812, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 18, "unique_token_ratio": 0.45}
+
+SETTING: combined_t0.8_k20_p0.90 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and I and a you and the for not\nHers of my to and and and to I'
+METRICS: {"distinct_trigrams": 29, "generated_token_count": 40, "newline_ratio": 0.014925373134328358, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.45, "repeated_trigram_ratio": 0.23684210526315785, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_t0.8_k20_p0.90 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' s to not and I and the is of not to I I the your a the not beener'
+METRICS: {"distinct_trigrams": 30, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.21052631578947367, "total_trigrams": 38, "unique_token_count": 14, "unique_token_ratio": 0.35}
+
+SETTING: combined_t0.8_k20_p0.90 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or the\nThat the w of be with with to for ss of my to and and and to c'
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.014492753623188406, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_t0.8_k20_p0.90 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nFor not and I and a is of not to I I the call the and my is '
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.015873015873015872, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_t1.0_k20_p0.90 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t1.0_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERD: the not be with have I betss of my to and and and heen '
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: combined_t1.0_k20_p0.90 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t1.0_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\nD:\nKING I to s he not and with he and in with the I and is you '
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.028985507246376812, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 18, "unique_token_ratio": 0.45}
+
+SETTING: combined_t1.0_k20_p0.90 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t1.0_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and I and agr and the forth for s\nAs in the hen and and to c'
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.015384615384615385, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.375, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 17, "unique_token_ratio": 0.425}
+
+SETTING: combined_t1.0_k20_p0.90 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t1.0_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s have with of I to s he not and with he and wurld\nI I and is you "
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.014925373134328358, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.425, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 17, "unique_token_ratio": 0.425}
+
+SETTING: combined_t1.0_k20_p0.90 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t1.0_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCl of and a be and the forth for ss of my to and and and to c'
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.015625, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 16, "unique_token_ratio": 0.4}
+
+SETTING: combined_t1.0_k20_p0.90 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t1.0_k20_p0.90", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not and I and a is of not to I I and call I and my you '
+METRICS: {"distinct_trigrams": 29, "generated_token_count": 40, "newline_ratio": 0.015873015873015872, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.23684210526315785, "total_trigrams": 38, "unique_token_count": 16, "unique_token_ratio": 0.4}
+
+SETTING: combined_t0.8_k40_p0.95 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k40_p0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 40, "top_p": 0.95}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERD: w gr and the doth for s of and the he wonices bet'
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: combined_t0.8_k40_p0.95 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k40_p0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 40, "top_p": 0.95}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLY BERDO:\nI to you he not and with d and w way but the not been '
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.015384615384615385, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: combined_t0.8_k40_p0.95 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k40_p0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 40, "top_p": 0.95}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that and agr and the as not\nHes of sened he wonices bet'
+METRICS: {"distinct_trigrams": 35, "generated_token_count": 40, "newline_ratio": 0.015625, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.07894736842105265, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: combined_t0.8_k40_p0.95 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k40_p0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 40, "top_p": 0.95}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' but to not him I and the is of that it that I\nOA the I and but that '
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.014492753623188406, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_t0.8_k40_p0.95 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k40_p0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 40, "top_p": 0.95}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or the\nThat the w gr and the as not you so of my pall wonices bet'
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.015384615384615385, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 23, "unique_token_ratio": 0.575}
+
+SETTING: combined_t0.8_k40_p0.95 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_t0.8_k40_p0.95", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 40, "top_p": 0.95}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nFor not him I and the is of that it that I the his but the not been '
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.014084507042253521, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 17, "unique_token_ratio": 0.425}
+
+SETTING: repetition_penalty_1.05 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.05", "repetition_penalty": 1.05, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the w grllow with have I for kings of my pall wonvays some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: repetition_penalty_1.05 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.05", "repetition_penalty": 1.05, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nAnd wois of that it bothist way Amble Sent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014285714285714285, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: repetition_penalty_1.05 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.05", "repetition_penalty": 1.05, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that I agrllow with have to for sar.\n\n\nBUOTDY:\nI some '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.06349206349206349, "reference_bigram_f1": 0.20512820512820512, "reference_lcs_ratio": 0.425, "reference_unigram_f1": 0.55, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: repetition_penalty_1.05 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.05", "repetition_penalty": 1.05, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' but her not him then brother, wois of that it bothiprolt his A?\nMSULZELA'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0136986301369863, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: repetition_penalty_1.05 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.05", "repetition_penalty": 1.05, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w grllow with have to for sar of my pall wonvays some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: repetition_penalty_1.05 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.05", "repetition_penalty": 1.05, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not him then brother, wois of that it bothist way Amble Sent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.013513513513513514, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.20000000000000004, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: repetition_penalty_1.10 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.10", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the w grllow with have to for kings of my pall wonvays some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: repetition_penalty_1.10 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.10", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nAnd woisdet that it boen prolt his Amble Sent that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.0136986301369863, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: repetition_penalty_1.10 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.10", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that I agrllow with have to for sar.\n\n\nBUOTDYir s some '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.046875, "reference_bigram_f1": 0.1794871794871795, "reference_lcs_ratio": 0.4, "reference_unigram_f1": 0.55, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 24, "unique_token_ratio": 0.6}
+
+SETTING: repetition_penalty_1.10 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.10", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurver I or: which is of that it bothiprolt his A?\nMSent you "
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.014705882352941176, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: repetition_penalty_1.10 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.10", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w grllow with have to for sar.\n\n\nBUOTDIir s some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.06349206349206349, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.275, "reference_unigram_f1": 0.45, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: repetition_penalty_1.10 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.10", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not him then: hatwoisde lord, with boarives\nOAcur noble Sent that '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.02702702702702703, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: repetition_penalty_1.20 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.20", "repetition_penalty": 1.2, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the w grllow with have to for kings of my pall wonvays some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: repetition_penalty_1.20 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.20", "repetition_penalty": 1.2, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nAnd woisdet that it boen prolt his Ambley but that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.0136986301369863, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: repetition_penalty_1.20 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.20", "repetition_penalty": 1.2, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and that It grllownonter doth for sar.\n\n\nBUOTDYir s some '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.04838709677419355, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.47500000000000003, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: repetition_penalty_1.20 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.20", "repetition_penalty": 1.2, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurver I or: which isdetonight? boarives\nOAcur noble Sent that "
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.014285714285714285, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.275, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: repetition_penalty_1.20 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.20", "repetition_penalty": 1.2, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w grllow with have to for sar.\n\n\nBUOTDIir s some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.06349206349206349, "reference_bigram_f1": 0.1282051282051282, "reference_lcs_ratio": 0.275, "reference_unigram_f1": 0.45, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: repetition_penalty_1.20 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "repetition_penalty_1.20", "repetition_penalty": 1.2, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not him then: hatwoisde lord, with boarives\nOAcur noble Sent that '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.02702702702702703, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: frequency_penalty_0.10 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.1, "name": "frequency_penalty_0.10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the w grllow with have to for kings.\n\n\nBUOTDY:\nI some '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0625, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.25, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: frequency_penalty_0.10 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.1, "name": "frequency_penalty_0.10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY her not him then:\nAnd woisdet that it bothist way Ambley but that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014285714285714285, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: frequency_penalty_0.10 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.1, "name": "frequency_penalty_0.10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: " and and that It grllownonter doth for\nAnd nosesened henantness's s someout"
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.013333333333333334, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.275, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: frequency_penalty_0.10 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.1, "name": "frequency_penalty_0.10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurver I or:\nI isdetonight, boarives\nOAcur noble Sent that "
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.030303030303030304, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 28, "unique_token_ratio": 0.7}
+
+SETTING: frequency_penalty_0.10 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.1, "name": "frequency_penalty_0.10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w grllow with have to for sar.\n\n\nBUOTDIir, Nenant'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.06349206349206349, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.275, "reference_unigram_f1": 0.425, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: frequency_penalty_0.10 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.1, "name": "frequency_penalty_0.10", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not him then: hatwoisdet that it bothist way Ambley but that '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.014492753623188406, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: frequency_penalty_0.25 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.25, "name": "frequency_penalty_0.25", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVAR--me, the wagrllownonterd to fortsar.\n\n\nBUOTDY:--s someout'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.04838709677419355, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 31, "unique_token_ratio": 0.775}
+
+SETTING: frequency_penalty_0.25 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.25, "name": "frequency_penalty_0.25", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'ELY herly him, or:\nMy isdetonight, boarives: way Ambleys,\nOeg'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.03278688524590164, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 30, "unique_token_ratio": 0.75}
+
+SETTING: frequency_penalty_0.25 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.25, "name": "frequency_penalty_0.25", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ", the--me, the wagrllownonterd to for\nAndsenichened henantness's--s someout"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.013333333333333334, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 29, "unique_token_ratio": 0.725}
+
+SETTING: frequency_penalty_0.25 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.25, "name": "frequency_penalty_0.25", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s yet lurver Iself:\nAnd woisdetonight, boarives\nOAcural?\nMSULZELA"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.045454545454545456, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 32, "unique_token_ratio": 0.8}
+
+SETTING: frequency_penalty_0.25 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.25, "name": "frequency_penalty_0.25", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nCrime, the w grllownonter doth for\nAnds of my pall, andirss someout'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.02857142857142857, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 28, "unique_token_ratio": 0.7}
+
+SETTING: frequency_penalty_0.25 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.25, "name": "frequency_penalty_0.25", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not him then: hatwoisdetonight, boarives\nOAcur nobley but that '
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.028169014084507043, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 31, "unique_token_ratio": 0.775}
+
+SETTING: frequency_penalty_0.50 | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.5, "name": "frequency_penalty_0.50", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: "UVAR--me, the wagrllownonterd,\nSOR\nAarenichened:\nTantness's--s someout"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.04285714285714286, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 34, "unique_token_ratio": 0.85}
+
+SETTING: frequency_penalty_0.50 | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.5, "name": "frequency_penalty_0.50", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: "ELY:\nSUO:\nIself::\nMy isdetonight, boarizen way; nobleys,'s that."
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.046875, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 32, "unique_token_ratio": 0.8}
+
+SETTING: frequency_penalty_0.50 | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.5, "name": "frequency_penalty_0.50", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ", the--me,\nTo,wagrllownonterdurtheringisar.\n\nFirsted:\nTantness's--s someout"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.05333333333333334, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 33, "unique_token_ratio": 0.825}
+
+SETTING: frequency_penalty_0.50 | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.5, "name": "frequency_penalty_0.50", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'sshielyge.\nWhor:\nMy'isdetonight, boarives, way; nobleys,\nOener"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.047619047619047616, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.175, "reference_unigram_f1": 0.225, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 34, "unique_token_ratio": 0.85}
+
+SETTING: frequency_penalty_0.50 | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.5, "name": "frequency_penalty_0.50", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: "or\nCrime, the wagrllownonterd to for\nAndsenichened:\nTantness's--s someout"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.0410958904109589, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.25, "reference_unigram_f1": 0.425, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 32, "unique_token_ratio": 0.8}
+
+SETTING: frequency_penalty_0.50 | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.5, "name": "frequency_penalty_0.50", "repetition_penalty": 1.0, "stop_token_ids": null, "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: "ous\nFor not him, or:\nI'isdetonight, boarives: wayural?\nMSentdeg"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.047619047619047616, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 32, "unique_token_ratio": 0.8}
+
+SETTING: combined_both_penalties | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.25, "name": "combined_both_penalties", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERD:\nHAlr and the forth betsor.\n\n\nAll, CULENLAIUS:\nOLAN'
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.08333333333333333, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.3, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 31, "unique_token_ratio": 0.775}
+
+SETTING: combined_both_penalties | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.25, "name": "combined_both_penalties", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: "OLIO:\nD:\nKING Iself: you he, of's with your and wurlding but?\nMENTR:\n"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.057971014492753624, "reference_bigram_f1": 0.10256410256410256, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 27, "unique_token_ratio": 0.675}
+
+SETTING: combined_both_penalties | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.25, "name": "combined_both_penalties", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: 's, the youself; for not, and the the yourself\nAndsenickered:\nWould?\nAninginging'
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.0379746835443038, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: combined_both_penalties | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.25, "name": "combined_both_penalties", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: "'s the withtoogrerbars\nAgaton he, I I\nOicurkouverys, beener"
+METRICS: {"distinct_trigrams": 38, "generated_token_count": 40, "newline_ratio": 0.03389830508474576, "reference_bigram_f1": 0.05128205128205128, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.35, "repeated_trigram_ratio": 0.0, "total_trigrams": 38, "unique_token_count": 30, "unique_token_ratio": 0.75}
+
+SETTING: combined_both_penalties | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.25, "name": "combined_both_penalties", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or\nSen of and agan and the forth betss.\n\n\nBUOTDIET:\nI but '
+METRICS: {"distinct_trigrams": 37, "generated_token_count": 40, "newline_ratio": 0.08620689655172414, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.3, "reference_unigram_f1": 0.425, "repeated_trigram_ratio": 0.02631578947368418, "total_trigrams": 38, "unique_token_count": 25, "unique_token_ratio": 0.625}
+
+SETTING: combined_both_penalties | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.25, "name": "combined_both_penalties", "repetition_penalty": 1.1, "stop_token_ids": null, "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'ous\nFor not and I and the ising and heond,\nIself wurse my.\nSULENDA'
+METRICS: {"distinct_trigrams": 36, "generated_token_count": 40, "newline_ratio": 0.045454545454545456, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.375, "repeated_trigram_ratio": 0.052631578947368474, "total_trigrams": 38, "unique_token_count": 26, "unique_token_ratio": 0.65}
+
+SETTING: combined_stop_at_eos | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_eos", "repetition_penalty": 1.0, "stop_token_ids": [3], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERD:\nHAl be with have I be s of and the he of of s bet'
+METRICS: {"distinct_trigrams": 34, "generated_token_count": 40, "newline_ratio": 0.01694915254237288, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.10526315789473684, "total_trigrams": 38, "unique_token_count": 22, "unique_token_ratio": 0.55}
+
+SETTING: combined_stop_at_eos | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_eos", "repetition_penalty": 1.0, "stop_token_ids": [3], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\nD:\nKING I to s he not and with he and of with the I and is you '
+METRICS: {"distinct_trigrams": 33, "generated_token_count": 40, "newline_ratio": 0.028985507246376812, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.25, "repeated_trigram_ratio": 0.13157894736842102, "total_trigrams": 38, "unique_token_count": 18, "unique_token_ratio": 0.45}
+
+SETTING: combined_stop_at_eos | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_eos", "repetition_penalty": 1.0, "stop_token_ids": [3], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and I and a you and the for not\nHers of my to and and and to I'
+METRICS: {"distinct_trigrams": 29, "generated_token_count": 40, "newline_ratio": 0.014925373134328358, "reference_bigram_f1": 0.07692307692307693, "reference_lcs_ratio": 0.35, "reference_unigram_f1": 0.45, "repeated_trigram_ratio": 0.23684210526315785, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_stop_at_eos | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_eos", "repetition_penalty": 1.0, "stop_token_ids": [3], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' s to not and I and the is of not to I I the your a the not beener'
+METRICS: {"distinct_trigrams": 30, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.21052631578947367, "total_trigrams": 38, "unique_token_count": 14, "unique_token_ratio": 0.35}
+
+SETTING: combined_stop_at_eos | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_eos", "repetition_penalty": 1.0, "stop_token_ids": [3], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or the\nThat the w of be with with to for ss of my to and and and to c'
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.014492753623188406, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.2, "reference_unigram_f1": 0.325, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_stop_at_eos | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_eos", "repetition_penalty": 1.0, "stop_token_ids": [3], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\nFor not and I and a is of not to I I the call the and my is '
+METRICS: {"distinct_trigrams": 31, "generated_token_count": 40, "newline_ratio": 0.015873015873015872, "reference_bigram_f1": 0.15384615384615385, "reference_lcs_ratio": 0.225, "reference_unigram_f1": 0.275, "repeated_trigram_ratio": 0.1842105263157895, "total_trigrams": 38, "unique_token_count": 15, "unique_token_ratio": 0.375}
+
+SETTING: combined_stop_at_newline | PROMPT: validation_excerpt_1 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_newline", "repetition_penalty": 1.0, "stop_token_ids": [4], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'UVARMERD:\n'
+METRICS: {"distinct_trigrams": 6, "generated_token_count": 8, "newline_ratio": 0.1, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.025, "reference_unigram_f1": 0.04166666666666667, "repeated_trigram_ratio": 0.0, "total_trigrams": 6, "unique_token_count": 8, "unique_token_ratio": 1.0}
+
+SETTING: combined_stop_at_newline | PROMPT: validation_excerpt_1 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_newline", "repetition_penalty": 1.0, "stop_token_ids": [4], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'It were impossible I should speed amiss.\n\nB'
+REFERENCE: 'APTISTA:\nWhy, how now, daughter Katharina! in your dumps?\n\nKA'
+GENERATED: 'OLIO:\n'
+METRICS: {"distinct_trigrams": 1, "generated_token_count": 3, "newline_ratio": 0.16666666666666666, "reference_bigram_f1": 0.0, "reference_lcs_ratio": 0.025, "reference_unigram_f1": 0.046511627906976744, "repeated_trigram_ratio": 0.0, "total_trigrams": 1, "unique_token_count": 3, "unique_token_ratio": 1.0}
+
+SETTING: combined_stop_at_newline | PROMPT: validation_excerpt_2 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_newline", "repetition_penalty": 1.0, "stop_token_ids": [4], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' and and I and a you and the for not\n'
+METRICS: {"distinct_trigrams": 16, "generated_token_count": 21, "newline_ratio": 0.02702702702702703, "reference_bigram_f1": 0.033898305084745756, "reference_lcs_ratio": 0.25, "reference_unigram_f1": 0.42622950819672134, "repeated_trigram_ratio": 0.1578947368421053, "total_trigrams": 19, "unique_token_count": 9, "unique_token_ratio": 0.42857142857142855}
+
+SETTING: combined_stop_at_newline | PROMPT: validation_excerpt_2 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_newline", "repetition_penalty": 1.0, "stop_token_ids": [4], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: 'The match is made, and all is done:\nYour son'
+REFERENCE: ' shall have my daughter with consent.\n\nTRANIO:\nI thank you, sir. Where then do'
+GENERATED: ' s to not and I and the is of not to I I the your a the not beener'
+METRICS: {"distinct_trigrams": 30, "generated_token_count": 40, "newline_ratio": 0.0, "reference_bigram_f1": 0.02564102564102564, "reference_lcs_ratio": 0.325, "reference_unigram_f1": 0.4000000000000001, "repeated_trigram_ratio": 0.21052631578947367, "total_trigrams": 38, "unique_token_count": 14, "unique_token_ratio": 0.35}
+
+SETTING: combined_stop_at_newline | PROMPT: validation_excerpt_3 | SEED: 42
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_newline", "repetition_penalty": 1.0, "stop_token_ids": [4], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: 'or the\n'
+METRICS: {"distinct_trigrams": 2, "generated_token_count": 4, "newline_ratio": 0.14285714285714285, "reference_bigram_f1": 0.047619047619047616, "reference_lcs_ratio": 0.075, "reference_unigram_f1": 0.18181818181818182, "repeated_trigram_ratio": 0.0, "total_trigrams": 2, "unique_token_count": 4, "unique_token_ratio": 1.0}
+
+SETTING: combined_stop_at_newline | PROMPT: validation_excerpt_3 | SEED: 123
+PARAMETERS: {"frequency_penalty": 0.0, "name": "combined_stop_at_newline", "repetition_penalty": 1.0, "stop_token_ids": [4], "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+PROMPT: "The fresh-brook muscles, wither'd root"
+REFERENCE: 's and husks\nWherein the acorn cradled. Follow.\n\nFERDINAND:\nNo'
+GENERATED: ' s\n'
+METRICS: {"distinct_trigrams": 1, "generated_token_count": 3, "newline_ratio": 0.3333333333333333, "reference_bigram_f1": 0.048780487804878044, "reference_lcs_ratio": 0.075, "reference_unigram_f1": 0.13953488372093023, "repeated_trigram_ratio": 0.0, "total_trigrams": 1, "unique_token_count": 3, "unique_token_ratio": 1.0}

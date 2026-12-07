@@ -5,11 +5,11 @@ from tasks.data.batch_loader import get_batch
 from tasks.data.prepare_bpe_data import prepare_bpe_data
 from tasks.model.gpt_model import GPTModel
 from tasks.model.language_model_loss import LanguageModelLoss
+from tasks.training.reproducibility import seed_everything
 
 
 def main():
-
-    torch.manual_seed(42)
+    reproducibility = seed_everything(42)
 
     # 1. Configuration
     batch_size = 2
@@ -29,6 +29,7 @@ def main():
     print("=" * 55)
 
     print("Device:", device)
+    print("Reproducibility metadata:", reproducibility)
 
     # 2. Prepare BPE data
     train_data, _, tokenizer = prepare_bpe_data()

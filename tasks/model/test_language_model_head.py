@@ -1,7 +1,6 @@
-import torch 
+import torch
 
 from tasks.model.language_model_head import LanguageModelHead
-
 
 # Reproducibility
 torch.manual_seed(42)

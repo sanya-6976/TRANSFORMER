@@ -8,6 +8,10 @@ import torch
 from tasks.model.generation import generate
 from tasks.model.gpt_model import GPTModel
 from tasks.tokenizer.bpe_tokenizer import BPETokenizer
+from tasks.training.checkpoint import (
+    extract_model_config,
+    resolve_tokenizer_path,
+)
 
 # ============================================================
 # 1. PROJECT PATHS
@@ -18,7 +22,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 CHECKPOINT_PATH = (
     PROJECT_ROOT
     / "checkpoints"
-    / "shakespeare_1000_step"
+    / "shakespeare_continuation"
     / "best_checkpoint.pt"
 )
 
@@ -37,7 +41,7 @@ def load_model_and_tokenizer(checkpoint_path=None):
 
     print(f"Device: {device}")
 
-    # Use the baseline checkpoint by default.
+    # Use the selected continuation checkpoint by default.
     if checkpoint_path is None:
         checkpoint_path = CHECKPOINT_PATH
     else:
@@ -54,12 +58,12 @@ def load_model_and_tokenizer(checkpoint_path=None):
     print(f"Checkpoint: {checkpoint_path}")
 
     checkpoint = torch.load(
-        checkpoint_path,  
+        checkpoint_path,
         map_location=device,
         weights_only=True
     )
 
-    config = checkpoint["config"]
+    config = extract_model_config(checkpoint)
 
     model = GPTModel(
         vocab_size=config["vocab_size"],
@@ -73,16 +77,17 @@ def load_model_and_tokenizer(checkpoint_path=None):
     ).to(device)
 
     model.load_state_dict(
-        checkpoint["model_state_dict"]
+        checkpoint["model_state_dict"],
+        strict=True,
     )
 
     model.eval()
 
     print("GPT model loaded successfully!")
 
-    tokenizer_path = (
-        PROJECT_ROOT
-        / config["tokenizer_path"]
+    tokenizer_path = resolve_tokenizer_path(
+        checkpoint,
+        project_root=PROJECT_ROOT,
     )
 
     tokenizer = BPETokenizer.load(tokenizer_path)
@@ -100,6 +105,29 @@ def load_model_and_tokenizer(checkpoint_path=None):
     return model, tokenizer, device, config
 
 
+def decode_continuation(
+    tokenizer,
+    all_token_ids,
+    prompt_token_count,
+    skip_special_tokens=False,
+):
+    """Decode generated continuation tokens without slicing by character length."""
+    if not isinstance(prompt_token_count, int) or isinstance(
+        prompt_token_count, bool
+    ):
+        raise TypeError("prompt_token_count must be an integer")
+    if prompt_token_count < 0:
+        raise ValueError("prompt_token_count cannot be negative")
+
+    new_token_ids = list(all_token_ids[prompt_token_count:])
+    if not new_token_ids:
+        return ""
+    return tokenizer.decode(
+        new_token_ids,
+        skip_special_tokens=skip_special_tokens,
+    )
+
+
 # ============================================================
 # 3. GENERATE TEXT FROM A PROMPT
 # ============================================================
@@ -114,7 +142,10 @@ def generate_from_prompt(
     strategy="greedy",
     temperature=1.0,
     top_k=None,
-    top_p=0.9
+    top_p=0.9,
+    repetition_penalty=1.0,
+    frequency_penalty=0.0,
+    return_continuation=False,
 ):
 
     if not isinstance(prompt, str):
@@ -155,7 +186,10 @@ def generate_from_prompt(
         strategy=strategy,
         temperature=temperature,
         top_k=top_k,
-        top_p=top_p
+        top_p=top_p,
+        repetition_penalty=repetition_penalty,
+        frequency_penalty=frequency_penalty,
+        tokenizer=tokenizer,
     )
 
     # --------------------------------------------------------
@@ -186,9 +220,11 @@ def generate_from_prompt(
     print(generated_bpe_tokens)
 
     # Decode only the newly generated tokens.
-    continuation = tokenizer.decode(
-        new_token_ids,
-        skip_special_tokens=False
+    continuation = decode_continuation(
+        tokenizer,
+        all_token_ids,
+        len(prompt_ids),
+        skip_special_tokens=False,
     )
 
     print("\nRAW DECODED CONTINUATION")
@@ -205,6 +241,8 @@ def generate_from_prompt(
 
     print("=" * 60)
 
+    if return_continuation:
+        return complete_text, continuation
     return complete_text
 
 
@@ -284,7 +322,7 @@ def main():
         # Reset random seed so sampling is reproducible.
         torch.manual_seed(42)
 
-        complete_text = generate_from_prompt(
+        _, continuation = generate_from_prompt(
             model=model,
             tokenizer=tokenizer,
             prompt=prompt,
@@ -294,11 +332,9 @@ def main():
             strategy=settings["strategy"],
             temperature=settings["temperature"],
             top_k=settings["top_k"],
-            top_p=settings["top_p"]
+            top_p=settings["top_p"],
+            return_continuation=True,
         )
-
-        # Remove the original prompt for easier comparison.
-        continuation = complete_text[len(prompt):]
 
         print("\nGENERATED CONTINUATION")
         print("-" * 65)

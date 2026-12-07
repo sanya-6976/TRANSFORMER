@@ -3,7 +3,6 @@ import torch
 
 from tasks.model.positional_embedding import PositionalEmbedding
 
-
 # Configuration
 max_seq_len = 64
 embedding_dim = 128

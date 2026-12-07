@@ -3,11 +3,10 @@ import tempfile
 from pathlib import Path
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 from tasks.training.checkpoint import load_checkpoint
 from tasks.training.trainer import train_model
-
 
 # ==================================================
 # 1. SMALL TEST MODEL

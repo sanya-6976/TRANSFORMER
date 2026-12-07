@@ -1,5 +1,5 @@
-import torch 
-import torch.nn as nn 
+import torch
+from torch import nn
 
 # Sample input
 x = torch.tensor([-2.0, -1.0, 0.0, 1.0, 2.0])

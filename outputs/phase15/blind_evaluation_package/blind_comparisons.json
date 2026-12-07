@@ -1,0 +1,512 @@
+[
+  {
+    "comparison_id": "BLIND-001",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "greedy",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": " the the the the the the the the the the the the the the the the the the the the"
+      },
+      {
+        "anonymous_id": "B",
+        "text": " the the the a the the a the the\nAnd pat of of of of of of of the "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-002",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "greedy",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": " the the the the the the the the the the the the the the the the the the the the"
+      },
+      {
+        "anonymous_id": "B",
+        "text": " the the the a the the a the the\nAnd pat of of of of of of of the "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-003",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "temperature",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "s,\nSrime, the w gr non our to for saren\nAnd the he whiir s enc"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "s,\nCrime, the w grllow with have to for sar of my pall wonvays some "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-004",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "temperature",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "cies\nFor st him fake houchisde and with boarives\nO his Asuble and been "
+      },
+      {
+        "anonymous_id": "B",
+        "text": " but her not him then:\nAnd wois of that it boen prolt his Amay Sent that "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-005",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "top_k",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "s,\nCere that and a you and the for not youss of my to and and ands bet"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "ge\nWor I It him be of reas your his sen\nAnd the and of of s able"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-006",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "top_k",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": " s\nFor not and I and a is of not to I I\nOize for and is is "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "'\nHave st him I and achaling and cood and st a the muride.\n\nC"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-007",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "top_p",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "s,\nSrime, the w gr nonter doth for sar.\n\nFirst ANOTE:\nSers some "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "s,\nCrime, the w gr nonter doth for kings of my pall wonvays some "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-008",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "top_p",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "cies\nFor not him then: hatchis of that it boen prolt his Amay Sent that "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "cien\nFor st him fake: which is of that it both,\nWith way Away unsent that "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-009",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "combined",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": " and and of and a be and\nTo for to a sengaren to and and and to c"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "s,\nSen I and a you and the the not you s of my to and and and to c"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-010",
+    "prompt": "And you, good sir! Pray, have you not a daughter",
+    "prompt_name": "dialogue",
+    "strategy": "combined",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": " s\nFor not and I and the is of not to I I the cur the and my you "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "'\nHave the giver and a you of in it my pur s\nI furide of the"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-011",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "greedy",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nA I I I the I the the the the the the the the the the the the the "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nKING OF II:\nI I the the the a a a a the a the a the a a"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-012",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "greedy",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nKING OF II:\nI I the the the a a a a the a the a the a a"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nA I I I the I the the the the the the the the the the the the the "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-013",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "temperature",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCERme, the w grllow with have IOMNaysar of my pall wonvays some "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCEme, the wagr non our to fortsaren\nAnd the he whiir s enc"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-014",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "temperature",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nLAD:\nHor I I'll exviefly lord, with boaries and his Away.\nSTUS:\nA"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\n\nDERDO:\nI or: which is of that it boen prolt his Amay Sent that "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-015",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "top_k",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCEMIANIUS:\nTo be fortreas not you senichened he of of s a "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCERMLO:\nHAgr and the for not youss of my to and and ands bet"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-016",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "top_k",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nLAD:\nHor I and achis of not it I I and cur for and for is "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\n\nDERDIO:\nI to you he not and with hearicious way a the not been "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-017",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "top_p",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCERMLO:\nRORE:\nI with have I for kings of my pall warvays some "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCEMIANIUS:\nWith benonter do not you so of my pall whiir s ence,"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-018",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "top_p",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\n\nDlurver I or:\nEENE:\nAs that it boen prolt his Amay Sent that "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nLAD:\nHor then I'll achis of that it both, procway Away.\nSent that "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-019",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "combined",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCERME:\nI a you and the for to you sengaren to and and\nAn a "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCERMIMIRY:\nAnd and the the not you s of my to and and and to I"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-020",
+    "prompt": "Whence are you, sir? what may I call your name?",
+    "prompt_name": "question",
+    "strategy": "combined",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nLAD:\nHor I and a is of is it I I the cur it.\n\nPRARC"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\n\nDERDIO:\nI to you he not and with he and you with the I and is you "
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-021",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "greedy",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nSir a call the a a the a the a the a the the a a the the "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\n\nA I I I the I I I the I I the the the the the the the the"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-022",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "greedy",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nSir a call the a a the a the a the a the the a a the the "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\n\nA I I I the I I I the I I the the the the the the the the"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-023",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "temperature",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCEme, the wagrarnon our to for saren\nAnd the he whiir s enc"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCERme, the w grllow with have IOMNaysar of my pall won and to out"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-024",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "temperature",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\n\nD:\nKING I or: which is of that it bothiprolt his Amay Sent that "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nLAD:\nHor I brother, wois of that it both, procway Away.\n\nPRARA"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-025",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "top_k",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCEMIANIUS:\nHis and p for to you senread the and of of s a "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCERMI IRAlr and the but not you s of my to and IET:\nI bet"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-026",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "top_k",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\n\nD:\nKING I to s he not and with hearizious your a the not been "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nFuly grong: s he not and cit that I and cur for and for frown"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-027",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "top_p",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCERMIANTUS:\nWith benonter doth for kings of my pall wonvays some "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCEme, the wagrarless were do not tisaren\nAnd the he whiir s enc"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-028",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "top_p",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\n\nDly him then: hatchis of that RERAen prolt his Aow and but that "
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nLAD:\nHor then and exviefly and with boaren procway Away.\nSent lord;"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-029",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "combined",
+    "seed": 42,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nCERMI IA:\nHUI with have I be s of and the he of of s bet"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\nCORIOLO:\nHa you and ppurpating ss of my pie and and to c"
+      }
+    ]
+  },
+  {
+    "comparison_id": "BLIND-030",
+    "prompt": "But, gentle sir, methinks you walk like a stranger: may I be so bold to know the cause of your coming?",
+    "prompt_name": "descriptive_dialogue",
+    "strategy": "combined",
+    "seed": 123,
+    "outputs": [
+      {
+        "anonymous_id": "A",
+        "text": "\n\nBENENIUS:\nBike and a is of in it I I the cur furide of the"
+      },
+      {
+        "anonymous_id": "B",
+        "text": "\n\n\nD:\nMy I to you he not and with he my you I I I and is you "
+      }
+    ]
+  }
+]

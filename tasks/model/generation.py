@@ -1,3 +1,5 @@
+import math
+
 import torch
 
 
@@ -97,9 +99,9 @@ def sample_temperature(logits, temperature=1.0):
             "logits must have shape (B, V)"
         )
 
-    if temperature <= 0:
+    if not math.isfinite(temperature) or temperature <= 0:
         raise ValueError(
-            "Temperature must be greater than zero"
+            "Temperature must be finite and greater than zero"
         )
 
     # Adjust logits using temperature.
@@ -144,33 +146,39 @@ def sample_top_k(
 
     vocab_size = logits.shape[-1]
 
-    if not 1 <= k <= vocab_size:
+    if (
+        not isinstance(k, int)
+        or isinstance(k, bool)
+        or not 1 <= k <= vocab_size
+    ):
         raise ValueError(
-            "k must be between 1 and vocabulary size"
+            "k must be an integer between 1 and vocabulary size"
         )
 
-    if temperature <= 0:
+    if not math.isfinite(temperature) or temperature <= 0:
         raise ValueError(
-            "Temperature must be greater than zero"
+            "Temperature must be finite and greater than zero"
         )
 
     # Apply temperature.
     scaled_logits = logits / temperature
 
     # Find the K highest-scoring logits.
-    top_values, _ = torch.topk(
+    top_values, top_indices = torch.topk(
         scaled_logits,
         k=k,
         dim=-1
     )
 
-    # Get the smallest value among the top K.
-    threshold = top_values[:, -1:]
-
-    # Remove all tokens outside the top K.
-    filtered_logits = scaled_logits.masked_fill(
-        scaled_logits < threshold,
+    # Keep exactly the selected K indices, including when scores tie.
+    filtered_logits = torch.full_like(
+        scaled_logits,
         float("-inf")
+    )
+    filtered_logits.scatter_(
+        dim=-1,
+        index=top_indices,
+        src=top_values
     )
 
     # Convert filtered logits into probabilities.
@@ -215,9 +223,9 @@ def sample_top_p(
             "p must be greater than 0 and at most 1"
         )
 
-    if temperature <= 0:
+    if not math.isfinite(temperature) or temperature <= 0:
         raise ValueError(
-            "Temperature must be greater than zero"
+            "Temperature must be finite and greater than zero"
         )
 
     # Apply temperature.
@@ -282,25 +290,35 @@ def sample_top_p(
 
     return next_token
 
-def sample_next_token(
+def _sampling_probabilities(
     logits,
     temperature=1.0,
     top_k=None,
     top_p=1.0
 ):
+    """Return the exact filtered distribution used by sample_next_token."""
+
     if logits.ndim != 2:
         raise ValueError("logits must have shape (B, V)")
 
-    if temperature <= 0:
-        raise ValueError("Temperature must be greater than zero")
+    if not math.isfinite(temperature) or temperature <= 0:
+        raise ValueError(
+            "Temperature must be finite and greater than zero"
+        )
 
     if not 0 < top_p <= 1:
         raise ValueError("top_p must be greater than 0 and at most 1")
 
     vocab_size = logits.shape[-1]
 
-    if top_k is not None and not 1 <= top_k <= vocab_size:
-        raise ValueError("Invalid top_k")
+    if top_k is not None and (
+        not isinstance(top_k, int)
+        or isinstance(top_k, bool)
+        or not 1 <= top_k <= vocab_size
+    ):
+        raise ValueError(
+            "top_k must be an integer between 1 and vocabulary size"
+        )
 
     if not torch.isfinite(logits).all():
         raise ValueError("logits must contain only finite values")
@@ -372,10 +390,170 @@ def sample_next_token(
         dim=-1
     )
 
+    return probabilities
+
+
+def sample_next_token(
+    logits,
+    temperature=1.0,
+    top_k=None,
+    top_p=1.0
+):
+    probabilities = _sampling_probabilities(
+        logits,
+        temperature=temperature,
+        top_k=top_k,
+        top_p=top_p,
+    )
+
     return torch.multinomial(
         probabilities,
         num_samples=1
     )
+
+
+def get_whitespace_token_ids(tokenizer):
+    """Return sorted token IDs whose vocabulary string is pure whitespace."""
+    token_to_id = getattr(tokenizer, "token_to_id", None)
+    if not isinstance(token_to_id, dict):
+        raise TypeError("tokenizer must provide a token_to_id dictionary")
+    return tuple(
+        sorted(
+            token_id
+            for token, token_id in token_to_id.items()
+            if isinstance(token, str) and token.isspace()
+        )
+    )
+
+
+def _normalize_exempt_token_ids(exempt_token_ids, vocab_size=None):
+    if exempt_token_ids is None:
+        return ()
+    if not isinstance(exempt_token_ids, (list, tuple, set)):
+        raise TypeError(
+            "exempt_token_ids must be a list, tuple, or set of integers"
+        )
+    normalized = []
+    seen = set()
+    items = (
+        sorted(exempt_token_ids)
+        if isinstance(exempt_token_ids, set)
+        else exempt_token_ids
+    )
+    for token_id in items:
+        if (
+            not isinstance(token_id, int)
+            or isinstance(token_id, bool)
+            or token_id < 0
+        ):
+            raise ValueError(
+                "exempt_token_ids must contain non-negative integers"
+            )
+        if vocab_size is not None and token_id >= vocab_size:
+            raise ValueError(
+                "An exempt token ID is outside the model vocabulary"
+            )
+        if token_id not in seen:
+            seen.add(token_id)
+            normalized.append(token_id)
+    return tuple(normalized)
+
+
+def _apply_repetition_and_frequency_penalties(
+    logits,
+    input_ids,
+    repetition_penalty,
+    frequency_penalty,
+    exempt_token_ids=None,
+):
+    if repetition_penalty == 1.0 and frequency_penalty == 0.0:
+        return logits
+
+    vocab_size = logits.shape[-1]
+    exempt_ids = _normalize_exempt_token_ids(
+        exempt_token_ids,
+        vocab_size=vocab_size,
+    )
+
+    token_counts = torch.stack([
+        torch.bincount(tokens, minlength=vocab_size)
+        for tokens in input_ids
+    ]).to(dtype=logits.dtype)
+
+    if exempt_ids:
+        exempt_index = torch.tensor(
+            exempt_ids,
+            dtype=torch.long,
+            device=token_counts.device,
+        )
+        token_counts[:, exempt_index] = 0
+
+    adjusted_logits = logits.clone()
+
+    if repetition_penalty != 1.0:
+        seen_tokens = token_counts > 0
+        repeated_logits = torch.where(
+            adjusted_logits < 0,
+            adjusted_logits * repetition_penalty,
+            adjusted_logits / repetition_penalty,
+        )
+        adjusted_logits = torch.where(
+            seen_tokens,
+            repeated_logits,
+            adjusted_logits,
+        )
+
+    if frequency_penalty != 0.0:
+        adjusted_logits = (
+            adjusted_logits - frequency_penalty * token_counts
+        )
+
+    return adjusted_logits
+
+
+def _validate_stop_token_ids(stop_token_ids, pad_token_id):
+    if stop_token_ids is None:
+        if pad_token_id is not None:
+            raise ValueError(
+                "pad_token_id requires stop_token_ids"
+            )
+        return None
+
+    if not isinstance(stop_token_ids, (list, tuple, set)):
+        raise TypeError(
+            "stop_token_ids must be a list, tuple, or set of integers"
+        )
+
+    if not stop_token_ids:
+        raise ValueError("stop_token_ids cannot be empty")
+
+    if isinstance(stop_token_ids, set):
+        stop_token_ids = sorted(stop_token_ids)
+
+    for token_id in stop_token_ids:
+        if (
+            not isinstance(token_id, int)
+            or isinstance(token_id, bool)
+            or token_id < 0
+        ):
+            raise ValueError(
+                "stop_token_ids must contain non-negative integers"
+            )
+
+    normalized_stop_ids = tuple(dict.fromkeys(stop_token_ids))
+
+    if pad_token_id is None:
+        pad_token_id = normalized_stop_ids[0]
+    elif (
+        not isinstance(pad_token_id, int)
+        or isinstance(pad_token_id, bool)
+        or pad_token_id < 0
+    ):
+        raise ValueError(
+            "pad_token_id must be a non-negative integer"
+        )
+
+    return normalized_stop_ids, pad_token_id
 
 
 @torch.no_grad()
@@ -387,10 +565,21 @@ def generate(
     strategy="greedy",
     temperature=1.0,
     top_k=None,
-    top_p=0.9
+    top_p=0.9,
+    repetition_penalty=1.0,
+    frequency_penalty=0.0,
+    stop_token_ids=None,
+    pad_token_id=None,
+    tokenizer=None,
+    penalty_exempt_token_ids=None,
 ):
     """
     Generate tokens autoregressively using a GPT model.
+
+    Repetition and frequency penalties use the full prompt and generated
+    history. Optional stop tokens are included in the output; completed batch
+    rows are padded while other rows continue. Without an explicit pad token,
+    the first stop token is used for padding.
     """
 
     # Step 1: Validate input
@@ -412,6 +601,36 @@ def generate(
     if input_ids.shape[1] > block_size:
         raise ValueError("Initial sequence exceeds block_size")
 
+    if (
+        not math.isfinite(repetition_penalty)
+        or repetition_penalty < 1.0
+    ):
+        raise ValueError(
+            "repetition_penalty must be finite and at least 1"
+        )
+
+    if (
+        not math.isfinite(frequency_penalty)
+        or frequency_penalty < 0.0
+    ):
+        raise ValueError(
+            "frequency_penalty must be finite and non-negative"
+        )
+
+    stop_controls = _validate_stop_token_ids(
+        stop_token_ids,
+        pad_token_id,
+    )
+
+    if penalty_exempt_token_ids is not None:
+        effective_exempt_token_ids = _normalize_exempt_token_ids(
+            penalty_exempt_token_ids
+        )
+    elif tokenizer is not None:
+        effective_exempt_token_ids = get_whitespace_token_ids(tokenizer)
+    else:
+        effective_exempt_token_ids = None
+
     valid_strategies = {
         "greedy",
         "temperature",
@@ -423,8 +642,12 @@ def generate(
     if strategy not in valid_strategies:
         raise ValueError("Unknown generation strategy")
 
-    if strategy != "greedy" and temperature <= 0:
-        raise ValueError("Temperature must be greater than zero")
+    if strategy != "greedy" and (
+        not math.isfinite(temperature) or temperature <= 0
+    ):
+        raise ValueError(
+            "Temperature must be finite and greater than zero"
+        )
 
     if strategy in {"top_p", "combined"} and not 0 < top_p <= 1:
         raise ValueError("top_p must be between 0 and 1")
@@ -437,6 +660,10 @@ def generate(
     model.eval()
 
     try:
+        finished = None
+        stop_ids_tensor = None
+        if stop_controls is not None:
+            stop_ids, pad_token_id = stop_controls
 
         # Step 4: Generate tokens one by one
         for _ in range(max_new_tokens):
@@ -462,6 +689,41 @@ def generate(
 
             if not torch.isfinite(next_token_logits).all():
                 raise ValueError("Model produced non-finite logits")
+
+            if stop_controls is not None and stop_ids_tensor is None:
+                vocab_size = next_token_logits.shape[-1]
+                if any(token_id >= vocab_size for token_id in stop_ids):
+                    raise ValueError(
+                        "A stop token ID is outside the model vocabulary"
+                    )
+                if pad_token_id >= vocab_size:
+                    raise ValueError(
+                        "pad_token_id is outside the model vocabulary"
+                    )
+                stop_ids_tensor = torch.tensor(
+                    stop_ids,
+                    dtype=torch.long,
+                    device=next_token_logits.device,
+                )
+                finished = torch.zeros(
+                    (input_ids.shape[0], 1),
+                    dtype=torch.bool,
+                    device=input_ids.device,
+                )
+
+            next_token_logits = (
+                _apply_repetition_and_frequency_penalties(
+                    next_token_logits,
+                    input_ids,
+                    repetition_penalty,
+                    frequency_penalty,
+                    exempt_token_ids=effective_exempt_token_ids,
+                )
+            )
+            if not torch.isfinite(next_token_logits).all():
+                raise ValueError(
+                    "Penalty transformations produced non-finite logits"
+                )
 
             # Step 5: Select the next token
             if strategy == "greedy":
@@ -507,11 +769,26 @@ def generate(
                     top_p=top_p
                 )
 
+            if stop_controls is not None:
+                newly_finished = torch.isin(
+                    next_token,
+                    stop_ids_tensor,
+                )
+                next_token = torch.where(
+                    finished,
+                    torch.full_like(next_token, pad_token_id),
+                    next_token,
+                )
+                finished = finished | newly_finished
+
             # Step 6: Append the new token
             input_ids = torch.cat(
                 (input_ids, next_token),
                 dim=1
             )
+
+            if stop_controls is not None and finished.all():
+                break
 
     finally:
         # Restore the original model mode

@@ -1,0 +1,206 @@
+{
+  "created_at_utc": "2026-12-06T19:31:35.761164+00:00",
+  "environment": {
+    "python_version": "3.13.14",
+    "pytorch_version": "2.14.1+cu130",
+    "pytorch_cuda_runtime": "13.0",
+    "cuda_available": true,
+    "deterministic_algorithms": true,
+    "cpu_threads": 10,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_compute_capability": "8.9",
+    "gpu_total_memory_bytes": 6438780928,
+    "nvidia_driver_versions": [
+      "581.86"
+    ]
+  },
+  "checkpoint": {
+    "path": "C:\\Users\\Sanya\\OneDrive\\Documents\\PROJECTS\\TRANSFORMER\\checkpoints\\shakespeare_continuation\\best_checkpoint.pt",
+    "sha256_before": "ff8c75dfeac30b7d5a8fb108ecdef81fe71c086c072d995024389c23e7d390f7",
+    "sha256_after": "ff8c75dfeac30b7d5a8fb108ecdef81fe71c086c072d995024389c23e7d390f7",
+    "step": 1850,
+    "model_state_sha256": "6ba711c7f5ef58d2cfb1b96280acfff72b7029e450ce94c909783c7c4fb22ae2",
+    "weights_only_safe_load": true,
+    "checkpoint_file_modified": false,
+    "cpu_model_state_unchanged": true,
+    "gpu_model_state_unchanged": true
+  },
+  "model": {
+    "vocab_size": 569,
+    "block_size": 64,
+    "embedding_dim": 128,
+    "num_heads": 4,
+    "num_layers": 6,
+    "parameter_count": 1271481,
+    "initial_training_state_sha256": "2bd89e1c458896ab9e2da48174a59fb9940895edf59f3540e858caf68f78c934",
+    "device_placement": {
+      "cpu_model_parameter_device": "cpu",
+      "gpu_model_parameter_device": "cuda:0",
+      "cpu_input_device": "cpu",
+      "gpu_input_device": "cuda:0"
+    },
+    "cpu_gpu_logits": {
+      "allclose": true,
+      "rtol": 0.0001,
+      "atol": 1e-05,
+      "maximum_absolute_error": 5.9604644775390625e-06
+    }
+  },
+  "inference_benchmark": {
+    "method": "Greedy generate(), prompt ROMEO:, 40 new tokens, 3 warmups and 15 synchronized timed trials.",
+    "cpu": {
+      "prompt": "ROMEO:",
+      "prompt_token_count": 4,
+      "new_tokens": 40,
+      "warmup_trials": 3,
+      "measured_trials": 15,
+      "median_latency_seconds": 0.12593549996381626,
+      "p90_latency_seconds": 0.141854899993632,
+      "median_tokens_per_second": 317.6229102317677,
+      "trial_latencies_seconds": [
+        0.13438540004426613,
+        0.11709509999491274,
+        0.13538280001375824,
+        0.1391895999549888,
+        0.141854899993632,
+        0.13582620001398027,
+        0.14619080000557005,
+        0.127203100011684,
+        0.11829489999217913,
+        0.10902720002923161,
+        0.12593549996381626,
+        0.10801790002733469,
+        0.10460160003276542,
+        0.1060909999650903,
+        0.10808159998850897
+      ]
+    },
+    "gpu": {
+      "prompt": "ROMEO:",
+      "prompt_token_count": 4,
+      "new_tokens": 40,
+      "warmup_trials": 3,
+      "measured_trials": 15,
+      "median_latency_seconds": 0.2381333999801427,
+      "p90_latency_seconds": 0.33707750000758097,
+      "median_tokens_per_second": 167.97307728918113,
+      "trial_latencies_seconds": [
+        0.26189100003102794,
+        0.2381333999801427,
+        0.24579949997132644,
+        0.23914080002577975,
+        0.23684829997364432,
+        0.22588299994822592,
+        0.22585990000516176,
+        0.1745474999770522,
+        0.15730119997169822,
+        0.1837631999514997,
+        0.24519970000255853,
+        0.22719289996894076,
+        0.33707750000758097,
+        0.34002379997400567,
+        0.2422678000293672
+      ],
+      "peak_allocated_bytes": 39053824,
+      "peak_reserved_bytes": 39845888,
+      "allocated_after_benchmark_bytes": 38640640,
+      "reserved_after_benchmark_bytes": 39845888
+    },
+    "gpu_speedup_vs_cpu": 0.5288443367218444
+  },
+  "training_benchmark": {
+    "method": "Same initialized model state and fixed batch, AdamW learning rate 3e-4, gradient clipping 1.0, 5 warmup updates and 20 synchronized measured updates.",
+    "cpu": {
+      "batch_size": 2,
+      "block_size": 64,
+      "warmup_updates": 5,
+      "measured_updates": 20,
+      "mean_update_seconds": 0.025112074994831347,
+      "median_update_seconds": 0.024335750000318512,
+      "p90_update_seconds": 0.027691999974194914,
+      "updates_per_second": 39.821480311994264,
+      "mean_measured_loss": 4.1711201667785645,
+      "update_durations_seconds": [
+        0.027691999974194914,
+        0.0263357000076212,
+        0.023867500014603138,
+        0.023296999977901578,
+        0.03535439999541268,
+        0.026073899993207306,
+        0.02302150003379211,
+        0.022292900015600026,
+        0.023073499964084476,
+        0.025225299992598593,
+        0.023669199959840626,
+        0.022537900018505752,
+        0.023676199954934418,
+        0.0260495999827981,
+        0.02438429999165237,
+        0.027666600013617426,
+        0.024040899996180087,
+        0.02476519998162985,
+        0.024930700019467622,
+        0.024287200008984655
+      ]
+    },
+    "gpu": {
+      "batch_size": 2,
+      "block_size": 64,
+      "warmup_updates": 5,
+      "measured_updates": 20,
+      "mean_update_seconds": 0.024596069994731806,
+      "median_update_seconds": 0.024456400016788393,
+      "p90_update_seconds": 0.03043929999694228,
+      "updates_per_second": 40.656901700726515,
+      "mean_measured_loss": 4.17112227678299,
+      "update_durations_seconds": [
+        0.026029900007415563,
+        0.025670900009572506,
+        0.022912599961273372,
+        0.02639159996761009,
+        0.02937409997684881,
+        0.030409600003622472,
+        0.02667039999505505,
+        0.03043929999694228,
+        0.031684699992183596,
+        0.02324190002400428,
+        0.020953800005372614,
+        0.02672069997061044,
+        0.020295900001656264,
+        0.02009519998682663,
+        0.02159580000443384,
+        0.02125230000820011,
+        0.019540300010703504,
+        0.02022509998641908,
+        0.025947699963580817,
+        0.022469600022304803
+      ],
+      "peak_allocated_bytes": 92833792,
+      "peak_reserved_bytes": 94371840,
+      "allocated_after_benchmark_bytes": 87455744,
+      "reserved_after_benchmark_bytes": 94371840
+    },
+    "gpu_speedup_vs_cpu": 1.0209791645661304
+  },
+  "process_memory": {
+    "working_set_after_cpu_inference": {
+      "working_set_bytes": 1060982784,
+      "peak_working_set_bytes": 1073541120
+    },
+    "working_set_after_cpu_training": {
+      "working_set_bytes": 1176268800,
+      "peak_working_set_bytes": 1178112000
+    },
+    "working_set_after_gpu_training": {
+      "working_set_bytes": 1446236160,
+      "peak_working_set_bytes": 1446236160
+    },
+    "note": "These are whole-process Windows working-set samples, not device-specific RAM. GPU allocations are separately measured by PyTorch in the per-device benchmark records."
+  },
+  "limitations": [
+    "CUDA build is PyTorch 2.14.1 on Python 3.13, while the project CPU environment uses PyTorch 2.15.0 on Python 3.15.",
+    "CPU/GPU speed comparisons within this report use the same PyTorch build, model, input, and settings.",
+    "The 6 GiB laptop GPU and short fixed-batch benchmark do not predict large-scale training throughput.",
+    "No checkpoint was written or modified by this benchmark."
+  ]
+}

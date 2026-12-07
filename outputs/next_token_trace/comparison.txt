@@ -1,0 +1,53 @@
+AUTOREGRESSIVE NEXT-TOKEN TRACE — FIVE-STRATEGY COMPARISON
+Prompt: 'ROMEO:'
+Generated tokens per strategy: 10
+
+Strategy parameters follow tasks/model/evaluate_generation_quality.py.
+Sampling probabilities below are after the applicable temperature and filtering operations. Greedy uses raw softmax probability for reporting but chooses deterministically by argmax.
+
+GREEDY
+  Settings: {"name": "greedy", "strategy": "greedy", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+  Continuation: '\nI the the the the'
+  Token IDs: [4, 25, 5, 74, 5, 74, 5, 74, 5, 74]
+  Selected probabilities: [0.9529023170471191, 0.09161407500505447, 0.8359028100967407, 0.03194480389356613, 0.9504041075706482, 0.03164498507976532, 0.9522085785865784, 0.030919445678591728, 0.947395920753479, 0.030645521357655525]
+  Average selected-token probability: 0.48555825650691986
+  Unique generated tokens: 4
+  Repeated trigram ratio: 0.500000
+
+TEMPERATURE
+  Settings: {"name": "temperature", "strategy": "temperature", "temperature": 0.8, "top_k": null, "top_p": 0.9}
+  Continuation: '\nFor and that I a'
+  Token IDs: [4, 253, 5, 85, 5, 118, 5, 25, 5, 43]
+  Selected probabilities: [0.9843838214874268, 0.010342691093683243, 0.9573934674263, 0.02107282541692257, 0.9888226985931396, 0.012173542752861977, 0.9824565649032593, 0.024895044043660164, 0.9676186442375183, 0.020702656358480453]
+  Average selected-token probability: 0.49698619563132523
+  Unique generated tokens: 7
+  Repeated trigram ratio: 0.000000
+
+TOP_K
+  Settings: {"name": "top_k", "strategy": "top_k", "temperature": 1.0, "top_k": 20, "top_p": 0.9}
+  Continuation: '\nThat and that It '
+  Token IDs: [4, 210, 5, 85, 5, 118, 5, 25, 62, 5]
+  Selected probabilities: [0.9610859155654907, 0.05579480901360512, 0.9031898379325867, 0.04987001419067383, 0.9663424491882324, 0.03278311714529991, 0.9464607238769531, 0.05852122977375984, 0.007083501201122999, 0.4001271426677704]
+  Average selected-token probability: 0.4381258740555495
+  Unique generated tokens: 7
+  Repeated trigram ratio: 0.000000
+
+TOP_P
+  Settings: {"name": "top_p", "strategy": "top_p", "temperature": 1.0, "top_k": null, "top_p": 0.9}
+  Continuation: '\nFor and that It '
+  Token IDs: [4, 253, 5, 85, 5, 118, 5, 25, 62, 5]
+  Selected probabilities: [1.0, 0.012585615739226341, 0.9401361346244812, 0.01795998401939869, 1.0, 0.011576531454920769, 1.0, 0.020513691008090973, 0.006975933909416199, 0.1725383847951889]
+  Average selected-token probability: 0.4182286275550723
+  Unique generated tokens: 7
+  Repeated trigram ratio: 0.000000
+
+COMBINED
+  Settings: {"name": "combined", "strategy": "combined", "temperature": 0.8, "top_k": 20, "top_p": 0.9}
+  Continuation: '\nThat and you I a'
+  Token IDs: [4, 210, 5, 85, 5, 88, 5, 25, 5, 43]
+  Selected probabilities: [1.0, 0.05877385661005974, 1.0, 0.05298108607530594, 1.0, 0.0890350192785263, 1.0, 0.06505872309207916, 1.0, 0.05377139896154404]
+  Average selected-token probability: 0.5319620084017516
+  Unique generated tokens: 7
+  Repeated trigram ratio: 0.000000
+
+These metrics are diagnostic only and do not establish semantic quality.

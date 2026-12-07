@@ -17,12 +17,46 @@ from tasks.model.generation import generate
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 
-OUTPUT_PATH = (
-    PROJECT_ROOT
-    / "outputs"
-    / "shakespeare_1000_step"
-    / "generation_evaluation.json"
-)
+def get_default_output_path(checkpoint_path):
+    checkpoint_path = Path(checkpoint_path).resolve()
+    checkpoint_root = (PROJECT_ROOT / "checkpoints").resolve()
+
+    try:
+        relative_checkpoint = checkpoint_path.relative_to(
+            checkpoint_root
+        )
+    except ValueError as exc:
+        raise ValueError(
+            "Checkpoints outside the project checkpoints directory "
+            "require an explicit --output path."
+        ) from exc
+
+    return (
+        PROJECT_ROOT
+        / "outputs"
+        / relative_checkpoint.parent
+        / "generation_evaluation.json"
+    )
+
+
+def save_evaluation_report(report, output_path):
+    output_path = Path(output_path)
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    with output_path.open(
+        "x",
+        encoding="utf-8",
+    ) as file:
+        json.dump(
+            report,
+            file,
+            indent=4,
+            ensure_ascii=False,
+        )
+
 
 MAX_NEW_TOKENS = 40
 
@@ -184,6 +218,7 @@ def run_experiment(
         temperature=strategy_settings["temperature"],
         top_k=strategy_settings["top_k"],
         top_p=strategy_settings["top_p"],
+        tokenizer=tokenizer,
     )
 
     # Remove the original prompt tokens.
@@ -235,7 +270,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=OUTPUT_PATH,
+        default=None,
         help="Path to save the evaluation JSON.",
     )
 
@@ -247,13 +282,19 @@ def main():
         checkpoint_path = PROJECT_ROOT / checkpoint_path
 
     output_path = args.output
-
-    if not output_path.is_absolute():
+    if output_path is None:
+        output_path = get_default_output_path(checkpoint_path)
+    elif not output_path.is_absolute():
         output_path = PROJECT_ROOT / output_path
 
     if not checkpoint_path.exists():
         raise FileNotFoundError(
             f"Checkpoint not found: {checkpoint_path}"
+        )
+
+    if output_path.exists():
+        raise FileExistsError(
+            f"Refusing to overwrite evaluation report: {output_path}"
         )
 
     checkpoint_metadata = torch.load(
@@ -397,22 +438,10 @@ def main():
         "strategy_averages": summaries,
     }
 
-    output_path.parent.mkdir(
-        parents=True,
-        exist_ok=True,
+    save_evaluation_report(
+        evaluation_report,
+        output_path,
     )
-
-    with output_path.open(
-        "w",
-        encoding="utf-8",
-    ) as file:
-
-        json.dump(
-            evaluation_report,
-            file,
-            indent=4,
-            ensure_ascii=False,
-        )
 
     # ========================================================
     # 7. FINAL SUMMARY

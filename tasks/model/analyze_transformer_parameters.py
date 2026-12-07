@@ -1,6 +1,5 @@
 from tasks.model.transformer_stack import TransformerStack
 
-
 # Model configuration
 embedding_dim = 128
 num_heads = 4

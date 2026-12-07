@@ -1,6 +1,6 @@
 
 import torch
-import torch.nn as nn
+from torch import nn
 
 
 class PositionalEmbedding(nn.Module):
@@ -17,8 +17,11 @@ class PositionalEmbedding(nn.Module):
 
     def forward(self, sequence_length):
 
-        # Generate position IDs: 0, 1, 2, ... T-1
-        positions = torch.arange(sequence_length)
+        # Generate position IDs on the same device as the embedding weights
+        positions = torch.arange(
+            sequence_length,
+            device=self.embedding.weight.device
+        )
 
         # Retrieve positional vectors
         position_embeddings = self.embedding(positions)
